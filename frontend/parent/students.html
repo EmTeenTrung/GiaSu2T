@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TutorFlow - Học sinh của tôi (Phụ huynh)</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../assets/css/app.css" />
+  </head>
+  <body data-portal-role="PARENT">
+    <div class="d-flex flex-column flex-lg-row min-vh-100">
+      <aside class="tf-sidebar p-3 d-flex flex-column">
+        <div class="fs-5 fw-bold text-white mb-4 px-2">TutorFlow Parent</div>
+        <nav class="nav flex-column flex-grow-1">
+          <a class="nav-link" href="./dashboard.html">Dashboard</a>
+          <a class="nav-link active" href="./students.html">Học sinh của tôi</a>
+          <a class="nav-link" href="../index.html">Tài khoản &amp; Đổi mật khẩu</a>
+        </nav>
+        <button id="logoutBtn" type="button" class="btn btn-outline-light btn-sm mt-3">
+          Đăng xuất
+        </button>
+      </aside>
+
+      <div class="tf-main d-flex flex-column">
+        <header class="bg-white border-bottom px-4 py-3 d-flex justify-content-between align-items-center">
+          <h1 class="h5 fw-bold mb-0">Quản lý học sinh của tôi</h1>
+          <div class="small text-muted">
+            Xin chào, <strong id="headerUserName">-</strong>
+            <span id="headerUserRoles" class="badge bg-success ms-1">-</span>
+          </div>
+        </header>
+
+        <main class="p-4 flex-grow-1">
+          <div id="pageAlert" class="alert d-none" role="alert"></div>
+
+          <div id="studentsWorkspace">
+            <div class="card tf-stat-card mb-4">
+              <div class="card-header bg-white py-3">
+                <h2 id="formTitle" class="h6 fw-semibold mb-0">Thêm học sinh mới</h2>
+              </div>
+              <div class="card-body">
+                <form id="studentForm" class="needs-validation" novalidate>
+                  <div class="row g-3">
+                    <div id="parentSelectGroup" class="d-none">
+                      <select id="parentId" class="form-select"></select>
+                    </div>
+                    <div class="col-md-4">
+                      <label for="relationship" class="form-label">Quan hệ với học sinh</label>
+                      <select id="relationship" class="form-select">
+                        <option value="GUARDIAN">Người giám hộ (GUARDIAN)</option>
+                        <option value="FATHER">Bố (FATHER)</option>
+                        <option value="MOTHER">Mẹ (MOTHER)</option>
+                        <option value="OTHER">Khác (OTHER)</option>
+                      </select>
+                    </div>
+                    <div class="col-md-4">
+                      <label for="fullName" class="form-label">Họ tên học sinh (*)</label>
+                      <input id="fullName" type="text" class="form-control" required />
+                      <div class="invalid-feedback">Vui lòng nhập họ tên học sinh.</div>
+                    </div>
+                    <div class="col-md-4">
+                      <label for="dateOfBirth" class="form-label">Ngày sinh</label>
+                      <input id="dateOfBirth" type="date" class="form-control" />
+                    </div>
+                    <div class="col-md-3">
+                      <label for="gender" class="form-label">Giới tính</label>
+                      <select id="gender" class="form-select">
+                        <option value="NOT_SPECIFIED">Chưa xác định</option>
+                        <option value="MALE">Nam</option>
+                        <option value="FEMALE">Nữ</option>
+                        <option value="OTHER">Khác</option>
+                      </select>
+                    </div>
+                    <div class="col-md-3">
+                      <label for="schoolName" class="form-label">Trường học</label>
+                      <input id="schoolName" type="text" class="form-control" />
+                    </div>
+                    <div class="col-md-3">
+                      <label for="gradeLevel" class="form-label">Khối / Lớp</label>
+                      <input id="gradeLevel" type="text" class="form-control" />
+                    </div>
+                    <div class="col-md-3">
+                      <label for="generalLevel" class="form-label">Học lực tổng quát</label>
+                      <select id="generalLevel" class="form-select">
+                        <option value="NOT_ASSESSED">Chưa đánh giá</option>
+                        <option value="EXCELLENT">Xuất sắc</option>
+                        <option value="GOOD">Khá / Giỏi</option>
+                        <option value="AVERAGE">Trung bình</option>
+                        <option value="NEEDS_IMPROVEMENT">Cần cải thiện</option>
+                      </select>
+                    </div>
+                    <div class="col-md-4">
+                      <label for="status" class="form-label">Trạng thái</label>
+                      <select id="status" class="form-select">
+                        <option value="ACTIVE">ACTIVE</option>
+                        <option value="INACTIVE">INACTIVE</option>
+                      </select>
+                    </div>
+                    <div class="col-md-8">
+                      <label for="learningGoals" class="form-label">Mục tiêu học tập</label>
+                      <input id="learningGoals" type="text" class="form-control" />
+                    </div>
+                    <div class="col-12">
+                      <label for="notes" class="form-label">Ghi chú</label>
+                      <textarea id="notes" class="form-control" rows="2"></textarea>
+                    </div>
+                  </div>
+                  <div class="mt-3">
+                    <button id="submitBtn" type="submit" class="btn btn-primary btn-sm">
+                      Thêm học sinh
+                    </button>
+                    <button
+                      id="cancelEditBtn"
+                      type="button"
+                      class="btn btn-outline-secondary btn-sm d-none ms-2"
+                    >
+                      Hủy sửa
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </div>
+
+            <div class="card tf-stat-card mb-4">
+              <div class="card-header bg-white d-flex justify-content-between align-items-center py-3">
+                <h2 class="h6 fw-semibold mb-0">
+                  Danh sách học sinh của tôi (<span id="studentTotal">0</span>)
+                </h2>
+                <button id="reloadBtn" type="button" class="btn btn-outline-secondary btn-sm">
+                  Tải lại
+                </button>
+              </div>
+              <div id="listLoading" class="text-center py-3 d-none">
+                <div class="spinner-border spinner-border-sm text-primary"></div>
+                <span class="small text-muted ms-2">Đang tải danh sách...</span>
+              </div>
+              <div class="card-body p-0">
+                <div class="table-responsive">
+                  <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light">
+                      <tr>
+                        <th>ID</th>
+                        <th>Họ tên</th>
+                        <th>Lớp</th>
+                        <th>Trường</th>
+                        <th>Học lực</th>
+                        <th>Phụ huynh</th>
+                        <th>Trạng thái</th>
+                        <th>Thao tác</th>
+                      </tr>
+                    </thead>
+                    <tbody id="studentTableBody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <div id="detailCard" class="card tf-stat-card d-none">
+              <div class="card-header bg-white py-3">
+                <h2 class="h6 fw-semibold mb-0">
+                  Chi tiết học sinh #<span id="detailId">-</span>
+                </h2>
+              </div>
+              <div class="card-body">
+                <dl class="row mb-4">
+                  <dt class="col-sm-3">Họ tên</dt>
+                  <dd class="col-sm-3" id="detailFullName">-</dd>
+                  <dt class="col-sm-3">Ngày sinh</dt>
+                  <dd class="col-sm-3" id="detailDob">-</dd>
+                  <dt class="col-sm-3">Giới tính</dt>
+                  <dd class="col-sm-3" id="detailGender">-</dd>
+                  <dt class="col-sm-3">Trường</dt>
+                  <dd class="col-sm-3" id="detailSchool">-</dd>
+                  <dt class="col-sm-3">Khối / Lớp</dt>
+                  <dd class="col-sm-3" id="detailGrade">-</dd>
+                  <dt class="col-sm-3">Học lực tổng quát</dt>
+                  <dd class="col-sm-3" id="detailGeneralLevel">-</dd>
+                  <dt class="col-sm-3">Phụ huynh</dt>
+                  <dd class="col-sm-3" id="detailGuardian">-</dd>
+                  <dt class="col-sm-3">Trạng thái</dt>
+                  <dd class="col-sm-3" id="detailStatus">-</dd>
+                  <dt class="col-sm-3">Mục tiêu học tập</dt>
+                  <dd class="col-sm-9" id="detailGoals">-</dd>
+                  <dt class="col-sm-3">Ghi chú</dt>
+                  <dd class="col-sm-9" id="detailNotes">-</dd>
+                </dl>
+
+                <h3 class="h6 fw-semibold mb-3">Trình độ học tập theo từng môn</h3>
+                <form id="subjectProfileForm" class="row g-2 mb-3 needs-validation" novalidate>
+                  <div class="col-md-3">
+                    <select id="spSubjectId" class="form-select form-select-sm" required>
+                      <option value="">-- Chọn môn học --</option>
+                    </select>
+                  </div>
+                  <div class="col-md-3">
+                    <input
+                      id="spCurrentLevel"
+                      type="text"
+                      class="form-control form-control-sm"
+                      placeholder="Trình độ hiện tại"
+                    />
+                  </div>
+                  <div class="col-md-3">
+                    <input
+                      id="spTargetLevel"
+                      type="text"
+                      class="form-control form-control-sm"
+                      placeholder="Mục tiêu"
+                    />
+                  </div>
+                  <div class="col-md-2">
+                    <input
+                      id="spNotes"
+                      type="text"
+                      class="form-control form-control-sm"
+                      placeholder="Ghi chú"
+                    />
+                  </div>
+                  <div class="col-md-1">
+                    <button type="submit" class="btn btn-success btn-sm w-100">Lưu</button>
+                  </div>
+                </form>
+
+                <div class="table-responsive">
+                  <table class="table table-sm table-bordered mb-0">
+                    <thead class="table-light">
+                      <tr>
+                        <th>Môn học</th>
+                        <th>Trình độ hiện tại</th>
+                        <th>Mục tiêu</th>
+                        <th>Ghi chú</th>
+                        <th>Xóa</th>
+                      </tr>
+                    </thead>
+                    <tbody id="subjectProfilesBody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <script type="module" src="../assets/js/students.js"></script>
+  </body>
+</html>

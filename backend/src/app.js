@@ -1,6 +1,16 @@
-const express = require("express");
-const cors = require("cors");
-const db = require("./config/database");
+import express from "express";
+import cors from "cors";
+import db from "./config/database.js";
+import authRoutes from "./routes/authRoutes.js";
+import adminUserRoutes from "./routes/adminUserRoutes.js";
+import dashboardRoutes from "./routes/dashboardRoutes.js";
+import subjectRoutes from "./routes/subjectRoutes.js";
+import studentRoutes from "./routes/studentRoutes.js";
+import tutorRoutes from "./routes/tutorRoutes.js";
+import parentRoutes from "./routes/parentRoutes.js";
+import studentParentRoutes from "./routes/studentParentRoutes.js";
+import learningRequestRoutes from "./routes/learningRequestRoutes.js";
+import matchingRoutes from "./routes/matchingRoutes.js";
 
 const app = express();
 
@@ -31,4 +41,24 @@ app.get("/api/health/db", async (req, res) => {
   }
 });
 
-module.exports = app;
+app.use("/api/auth", authRoutes);
+
+app.use("/api/admin", adminUserRoutes);
+
+app.use("/api/dashboard", dashboardRoutes);
+
+app.use("/api/subjects", subjectRoutes);
+
+app.use("/api/students", studentRoutes);
+
+app.use("/api/tutors", tutorRoutes);
+
+app.use("/api/parents", parentRoutes);
+
+app.use("/api/student-parents", studentParentRoutes);
+
+app.use("/api/learning-requests", learningRequestRoutes);
+
+app.use("/api/matching", matchingRoutes);
+
+export default app;
