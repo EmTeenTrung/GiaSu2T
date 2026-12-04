@@ -31,6 +31,19 @@ test("Luồng Gia sư 2T Final trên database Docker độc lập",{timeout:1200
   await db.query(sql);
   Object.assign(process.env,{DB_HOST:"127.0.0.1",DB_PORT:String(port),DB_NAME:"giasu2t_final_test",DB_USER:"root",DB_PASSWORD:password,
     JWT_SECRET:randomBytes(48).toString("hex"),AI_MODE:"mock",FRONTEND_ORIGIN:"http://localhost:5500"});
+  const { createPool } = await import('../src/config/database.js');
+  const certificate = docker('exec', container, 'cat', '/var/lib/mysql/ca.pem');
+  process.env.DB_TLS_MODE = 'verify-ca';
+  process.env.DB_TLS_CA_BASE64 = Buffer.from(certificate).toString('base64');
+  const tlsPool = createPool();
+  try {
+    const [[ssl]] = await tlsPool.query("SHOW SESSION STATUS LIKE 'Ssl_cipher'");
+    assert(ssl.Value, 'Kết nối phải dùng TLS');
+  } finally {
+    await tlsPool.end();
+    delete process.env.DB_TLS_MODE;
+    delete process.env.DB_TLS_CA_BASE64;
+  }
   const {default:app}=await import("../src/app.js");
   const {pool}=await import("../src/models/database.js");
   const websitePassword=randomBytes(16).toString("hex");

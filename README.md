@@ -72,3 +72,68 @@ curl -fsS https://tên-miền/ready
 ```
 
 Cấu hình HTTPS bỏ ánh xạ cổng của app và đưa lưu lượng qua Caddy. Caddy lưu chứng chỉ và cấu hình trong hai volume riêng. Xem [điều kiện cấp HTTPS tự động](https://caddyserver.com/docs/automatic-https) nếu tên miền chưa cấp được chứng chỉ.
+
+## Demo Vercel và Railway
+
+### MySQL trên Railway
+
+1. Tạo một dịch vụ MySQL **mới, riêng cho demo**. Dùng image `mysql:8.4` để khớp bản đã kiểm thử. Schema dùng collation `utf8mb4_0900_as_ci`, CHECK, cột sinh tự động, JSON và `CREATE TRIGGER IF NOT EXISTS`. Trên Railway, bật TCP Proxy tới cổng nội bộ `3306`. Lấy host công khai và **cổng proxy** từ `MYSQL_PUBLIC_URL`. [MySQL trên Railway](https://docs.railway.com/databases/mysql)
+2. Từ shell tin cậy của dịch vụ MySQL, lấy CA PEM đã được máy chủ dùng để ký chứng chỉ MySQL. Với cấu hình tự sinh của image chính thức, kiểm tra `ssl_ca` bằng `SHOW VARIABLES LIKE 'ssl_ca'` và lấy file tương ứng trong data directory, thường là `/var/lib/mysql/ca.pem`. Chỉ lấy **CA công khai**, giữ khóa riêng trên máy chủ. Nếu TLS chưa hoạt động, cấu hình chứng chỉ MySQL trước khi kết nối qua TCP Proxy. [TLS của MySQL 8.4](https://dev.mysql.com/doc/refman/8.4/en/using-encrypted-connections.html)
+3. Lưu CA thành `railway-ca.pem` ngoài repo hoặc giữ file `.pem` được Git bỏ qua. Kiểm tra phiên bản và cipher rồi import schema bằng MySQL CLI trong Bash, chạy từ thư mục gốc. Thay `HOST_PROXY` và `PORT_PROXY` bằng giá trị thực. Lệnh nhắc nhập mật khẩu khi chạy.
+
+   ```bash
+   mysql -h HOST_PROXY -P PORT_PROXY -u root -p --ssl-mode=VERIFY_CA --ssl-ca=railway-ca.pem \
+     -e "SELECT VERSION(); SHOW SESSION STATUS LIKE 'Ssl_cipher';"
+   mysql -h HOST_PROXY -P PORT_PROXY -u root -p --ssl-mode=VERIFY_CA --ssl-ca=railway-ca.pem \
+     < backend/GiaSu2T_Final.sql
+   ```
+
+   `Ssl_cipher` phải có giá trị. SQL tạo database `giasu2t`. `MYSQLDATABASE` mặc định của template có thể là tên khác. Tạo user ứng dụng riêng với kết nối bắt buộc SSL. Chạy trong MySQL shell quản trị, thay chuỗi mật khẩu bằng giá trị mạnh riêng.
+
+   ```sql
+   CREATE USER 'giasu2t_app'@'%' IDENTIFIED BY 'MAT_KHAU_RIENG' REQUIRE SSL;
+   GRANT SELECT, INSERT, UPDATE, DELETE ON giasu2t.* TO 'giasu2t_app'@'%';
+   GRANT TRIGGER ON giasu2t.audit_logs TO 'giasu2t_app'@'%';
+   ```
+
+   `/ready` cần quyền xem metadata của hai trigger trên `audit_logs`. Dùng tài khoản ứng dụng này trên Vercel.
+
+### Biến môi trường Vercel
+
+Import repo `EmTeenTrung/GiaSu2T` thành một project. Chọn **Root Directory `.`** (thư mục gốc), **Framework Preset Express**, **Node.js 22.x** và **Install Command `npm ci`**. `vercel.json` đặt **Build Command `npm run build`**. Giữ **Output Directory** mặc định của Express. Build tạo `public/`; entry `index.js` xuất Express để xử lý `/api`, `/ready` và `/health`. Frontend gọi `/api` cùng domain. [Express trên Vercel](https://vercel.com/docs/frameworks/backend/express)
+
+| Biến | Giá trị |
+| --- | --- |
+| `DB_HOST`, `DB_PORT` | Host và cổng **TCP Proxy** công khai đã lấy từ Railway |
+| `DB_NAME` | `giasu2t` |
+| `DB_USER`, `DB_PASSWORD` | Tài khoản ứng dụng `giasu2t_app` và mật khẩu riêng |
+| `DB_TLS_MODE` | `verify-ca` với CA riêng của dịch vụ. Chọn `verify-identity` khi chứng chỉ có tên khớp `DB_HOST` |
+| `DB_TLS_CA_BASE64` | CA PEM mã hóa Base64 trên một dòng. PowerShell có thể dùng `[Convert]::ToBase64String([IO.File]::ReadAllBytes((Resolve-Path railway-ca.pem).Path))` |
+| `JWT_SECRET` | Giá trị ngẫu nhiên ít nhất 32 ký tự |
+| `FRONTEND_ORIGIN` | URL đầy đủ của trang, ví dụ `https://giasu2t.vercel.app` |
+| `AI_MODE` | `mock` |
+
+Đặt cho môi trường Vercel dự định dùng. Để Preview dùng dữ liệu riêng, trỏ Preview sang database demo khác. Bật System Environment Variables để ứng dụng nhận `VERCEL=1`. Kết nối TLS kiểm tra CA và không chấp nhận chứng chỉ ngoài CA được cấu hình. `verify-ca` phù hợp với CA tin cậy riêng khi chứng chỉ tự sinh chưa mang tên DNS của TCP Proxy. [Cấu hình TLS của mysql2](https://github.com/sidorares/node-mysql2/blob/master/website/docs/documentation/ssl.mdx)
+
+### Tạo admin và dữ liệu demo từ máy phát triển
+
+Trong `backend`, tạo `.env.railway-demo` chứa các biến `DB_*` như trên, rồi thêm:
+
+```dotenv
+GIASU_RAILWAY_DEMO_HOST=HOST_PROXY
+ADMIN_EMAIL=
+ADMIN_PASSWORD=
+SEED_PASSWORD=
+```
+
+Điền cùng hostname proxy vào `DB_HOST` và `GIASU_RAILWAY_DEMO_HOST`. `admin:create` và `seed:demo` chỉ chấp nhận cloud khi host được ghim trùng chính xác, thuộc `*.proxy.rlwy.net`, database tên `giasu2t` và bật xác minh TLS. File `.env.railway-demo` được Git bỏ qua. Dùng terminal chưa đặt các biến DB từ môi trường khác.
+
+```text
+npm ci
+node --env-file=.env.railway-demo scripts/audit-database.js
+node --env-file=.env.railway-demo scripts/create-admin.js
+node --env-file=.env.railway-demo scripts/seed-address-catalog.js
+node --env-file=.env.railway-demo scripts/seed-demo.js
+```
+
+Khi deploy xong, mở `/ready` để kiểm tra kết nối và schema. Thử `/`, `/tutors.html`, `/api/subjects`, `/login.html`, rồi đăng nhập bằng admin hoặc tài khoản demo `demo.parent1@example.test` / `demo.tutor1@example.test` với mật khẩu đã đặt.

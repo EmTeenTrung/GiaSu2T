@@ -1,5 +1,6 @@
 import dotenv from "dotenv";
 import { fileURLToPath } from "node:url";
+import { checkDemoTarget } from "./check-demo-target.js";
 
 dotenv.config({ path: fileURLToPath(new URL("../.env.giasu2t", import.meta.url)), quiet: true });
 dotenv.config({ quiet: true });
@@ -13,10 +14,7 @@ const seedAction = "demo.seeded.v1";
 const dayAfter = (day, offset) => new Date(Date.parse(day + "T00:00:00Z") + offset * 86400000).toISOString().slice(0, 10);
 
 async function seedDemo() {
-  const isComposeDatabase = process.env.GIASU_COMPOSE_DB === "1" &&
-    process.env.DB_HOST === "mysql" && process.env.DB_PORT === "3306" && process.env.DB_NAME === "giasu2t";
-  assert(isComposeDatabase || ["127.0.0.1", "localhost", "::1"].includes(process.env.DB_HOST), "Seed chỉ chạy trên MySQL local hoặc stack Compose của dự án");
-  assert(["giasu2t", "giasu2t_dev", "giasu2t_final_test"].includes(process.env.DB_NAME), "Sai database phát triển");
+  checkDemoTarget();
   await checkSchemaConnection();
   const [[target]] = await pool.execute("SELECT DATABASE() AS name");
   assert(target.name === process.env.DB_NAME, "Database kết nối không khớp cấu hình");

@@ -1,5 +1,6 @@
 import dotenv from "dotenv";
 import { fileURLToPath } from "node:url";
+import { checkDemoTarget } from "./check-demo-target.js";
 
 dotenv.config({ path: fileURLToPath(new URL("../.env.giasu2t", import.meta.url)), quiet: true });
 dotenv.config({ quiet: true });
@@ -12,10 +13,7 @@ const { assert, text } = await import("../src/utils/apiUtils.js");
 
 // Công cụ local riêng; không được import từ route và không thay mật khẩu admin hiện có.
 try {
-  const isComposeDatabase = process.env.GIASU_COMPOSE_DB === "1" &&
-    process.env.DB_HOST === "mysql" && process.env.DB_PORT === "3306" && process.env.DB_NAME === "giasu2t";
-  assert(isComposeDatabase || ["localhost", "127.0.0.1", "::1"].includes(process.env.DB_HOST), "Chỉ tạo admin trên MySQL local hoặc stack Compose của dự án");
-  assert(["giasu2t", "giasu2t_dev", "giasu2t_final_test"].includes(process.env.DB_NAME), "Sai database phát triển");
+  checkDemoTarget();
   await checkSchemaConnection();
   assert(!(await findAdmin(pool)), "Đã có admin. Không tạo thêm hoặc ghi đè tài khoản.");
   const email = text(process.env.ADMIN_EMAIL, "ADMIN_EMAIL", 190).toLowerCase();

@@ -1,0 +1,14 @@
+{
+  "name": "giasu2t",
+  "private": true,
+  "type": "module",
+  "engines": { "node": "22.x" },
+  "workspaces": ["backend"],
+  "scripts": {
+    "start": "npm start --workspace backend",
+    "build": "node scripts/build-vercel.mjs"
+  },
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}

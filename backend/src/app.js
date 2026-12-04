@@ -25,8 +25,10 @@ app.use(express.json({ limit: "64kb" }));
 app.get("/health", getStatus);
 app.get(["/ready", "/api/health/db"], getDatabaseStatus);
 app.use("/api", apiRoutes);
-app.use("/demo", express.static(frontendDirectory));
-app.use(express.static(frontendDirectory));
+if (process.env.VERCEL !== "1") {
+  app.use("/demo", express.static(frontendDirectory));
+  app.use(express.static(frontendDirectory));
+}
 app.use((req, res) => res.status(404).json({ error: { code: "NOT_FOUND", message: "Không tìm thấy API" } }));
 app.use(handleError);
 
