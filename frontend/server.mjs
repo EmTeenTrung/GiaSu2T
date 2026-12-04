@@ -4,7 +4,7 @@ import { stat } from 'node:fs/promises';
 import { resolve, sep, extname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const root = fileURLToPath(new URL('.', import.meta.url)).replace(/[\\/]$/, '');
+const root = fileURLToPath(new URL('../public/', import.meta.url)).replace(/[\\/]$/, '');
 const port = Number(process.env.FRONTEND_PORT ?? 5500);
 const host = process.env.FRONTEND_HOST ?? 'localhost';
 const apiBaseUrl = new URL(process.env.API_BASE_URL ?? 'http://localhost:3000/api');

@@ -6,7 +6,7 @@
   "workspaces": ["backend"],
   "scripts": {
     "start": "npm start --workspace backend",
-    "build": "node scripts/build-vercel.mjs"
+    "build": "npm --prefix frontend run check"
   },
   "dependencies": {
     "express": "^5.3.0"

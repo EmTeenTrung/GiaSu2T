@@ -16,7 +16,6 @@ dist/
 build/
 coverage/
 /.vercel/
-/public/
 
 # Local screenshots and review artifacts
 /frontend-review/

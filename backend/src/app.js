@@ -5,7 +5,7 @@ import apiRoutes from "./routes/index.js";
 import { getStatus, getDatabaseStatus } from "./controllers/healthController.js";
 import { handleError } from "./middlewares/errorHandler.js";
 
-const frontendDirectory = fileURLToPath(new URL("../../frontend/", import.meta.url));
+const frontendDirectory = fileURLToPath(new URL("../../public/", import.meta.url));
 
 const app = express();
 app.disable("x-powered-by");

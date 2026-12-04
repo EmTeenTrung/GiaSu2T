@@ -43,7 +43,7 @@ Kiểm tra bằng `npm.cmd test` trong `backend` và `npm.cmd run check` trong `
 
 ### 2. Điền biến và deploy Vercel
 
-Import `EmTeenTrung/GiaSu2T`. Chọn **Root Directory `.`**, **Framework Preset Express**, **Node.js 22.x**, **Install Command `npm ci`**, **Build Command `npm run build`**. Giữ **Output Directory** mặc định. Bật **Automatically expose System Environment Variables** để app nhận `VERCEL=1`. Build đưa frontend vào `public/`, còn Express phục vụ `/api`, `/health` và `/ready` trên cùng domain. [Express trên Vercel](https://vercel.com/docs/frameworks/backend/express)
+Import `EmTeenTrung/GiaSu2T`. Chọn **Root Directory `.`**, **Framework Preset Express**, **Node.js 22.x** và **Install Command `npm ci`**. Giữ **Build Command** và **Output Directory** mặc định. Bật **Automatically expose System Environment Variables** để app nhận `VERCEL=1`. Vercel phục vụ HTML, CSS và JavaScript đã có trong `public/`. Express phục vụ `/api`, `/health` và `/ready` trên cùng domain. Có thể chạy `npm run build` ở máy local để kiểm tra mã giao diện. [Express trên Vercel](https://vercel.com/docs/frameworks/backend/express)
 
 | Biến | Giá trị |
 | --- | --- |

@@ -240,13 +240,13 @@ test(`Luồng Gia sư 2T Final trên ${tidb ? 'TiDB' : 'MySQL'} Docker độc l�
     removeItem: (key) => localValues.delete(key),
   } });
   globalThis.location = { origin: base };
-  const { authService: frontendAuth } = await import("../../frontend/assets/js/services/auth.service.js");
-  const { publicService } = await import("../../frontend/assets/js/services/public.service.js");
-  const { parentService } = await import("../../frontend/assets/js/services/parent.service.js");
-  const { tutorService } = await import("../../frontend/assets/js/services/tutor.service.js");
-  const { adminService } = await import("../../frontend/assets/js/services/admin.service.js");
+  const { authService: frontendAuth } = await import("../../public/assets/js/services/auth.service.js");
+  const { publicService } = await import("../../public/assets/js/services/public.service.js");
+  const { parentService } = await import("../../public/assets/js/services/parent.service.js");
+  const { tutorService } = await import("../../public/assets/js/services/tutor.service.js");
+  const { adminService } = await import("../../public/assets/js/services/admin.service.js");
   const { updateAccountProfile, getMyNotifications, changePassword } =
-    await import("../../frontend/assets/js/services/shared.service.js");
+    await import("../../public/assets/js/services/shared.service.js");
   const tutors = await publicService.getPublicTutors({ wardId: ward, districtId: district, subjectId: subject });
   assert.equal(tutors.data[0].subjects[0].name, "Toán");
   assert(!(Object.hasOwn(tutors.data[0], "email")));
