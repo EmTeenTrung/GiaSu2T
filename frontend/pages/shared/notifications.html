@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Thông báo của tôi — GiaSu2T</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="../../assets/css/tokens.css" />
+    <link rel="stylesheet" href="../../assets/css/main.css" />
+    <link rel="stylesheet" href="../../assets/css/dashboard.css" />
+  </head>
+  <body data-base-path="../../">
+    <div class="gs-app-shell">
+      <div class="gs-sidebar-backdrop" id="sidebarBackdrop"></div>
+      <aside class="gs-sidebar" id="dashboardSidebar"></aside>
+      <div class="gs-main-wrap">
+        <header class="gs-topbar" id="dashboardTopbar"></header>
+        <main class="gs-content" id="pageContent">
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+            <div>
+              <h1 class="h4 fw-bold mb-1">Trung tâm thông báo</h1>
+              <p class="text-muted small mb-0">Theo dõi các cập nhật lớp học, ghép gia sư, hóa đơn và hệ thống.</p>
+            </div>
+            <div class="d-flex gap-2">
+              <button type="button" class="btn btn-outline-secondary btn-sm" id="btnRefreshNotifs">
+                <i class="fa-solid fa-rotate-right me-1"></i>Làm mới
+              </button>
+              <button type="button" class="btn btn-primary btn-sm" id="btnMarkAllNotifs">
+                <i class="fa-solid fa-check-double me-1"></i>Đánh dấu tất cả đã đọc
+              </button>
+            </div>
+          </div>
+
+          <div class="gs-card p-3 mb-3">
+            <div class="row g-2 align-items-center">
+              <div class="col-md-5">
+                <div class="btn-group btn-group-sm" role="group" aria-label="Lọc trạng thái đọc">
+                  <button type="button" class="btn btn-primary active" data-read-filter="all">
+                    Tất cả (<span id="countAllNotifs">0</span>)
+                  </button>
+                  <button type="button" class="btn btn-outline-primary" data-read-filter="unread">
+                    Chưa đọc (<span id="countUnreadNotifs">0</span>)
+                  </button>
+                </div>
+              </div>
+              <div class="col-md-4 ms-auto">
+                <select class="form-select form-select-sm" id="filterNotifType" aria-label="Lọc loại thông báo">
+                  <option value="all">Tất cả loại thông báo</option>
+                  <option value="match">Ghép gia sư</option>
+                  <option value="class">Lớp học</option>
+                  <option value="session">Buổi học</option>
+                  <option value="report">Báo cáo buổi học</option>
+                  <option value="change_request">Đổi lịch / Đổi gia sư</option>
+                  <option value="invoice">Hóa đơn học phí</option>
+                  <option value="payroll">Bảng lương</option>
+                  <option value="review">Đánh giá</option>
+                  <option value="lead">Tư vấn (Lead)</option>
+                  <option value="system">Hệ thống</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="gs-card p-3">
+            <div id="notificationsContainer"></div>
+          </div>
+          <div id="notificationsPagination"></div>
+        </main>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="module" src="../../assets/js/pages/shared/notifications.js"></script>
+  </body>
+</html>

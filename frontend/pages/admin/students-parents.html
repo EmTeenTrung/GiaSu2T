@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Phụ huynh &amp; Học sinh — GiaSu2T</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="../../assets/css/tokens.css" />
+    <link rel="stylesheet" href="../../assets/css/main.css" />
+    <link rel="stylesheet" href="../../assets/css/dashboard.css" />
+  </head>
+  <body data-base-path="../../">
+    <div class="gs-app-shell">
+      <div class="gs-sidebar-backdrop" id="sidebarBackdrop"></div>
+      <aside class="gs-sidebar" id="dashboardSidebar"></aside>
+      <div class="gs-main-wrap">
+        <header class="gs-topbar" id="dashboardTopbar"></header>
+        <main class="gs-content" id="pageContent">
+          <div class="gs-card p-3 mb-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <h2 class="h6 fw-bold mb-0">Danh sách Học sinh</h2>
+              <button type="button" class="btn gs-btn-primary btn-sm" id="addStudentBtn">+ Thêm học sinh</button>
+            </div>
+            <div id="studentsHost"></div>
+          </div>
+          <div class="gs-card p-3">
+            <h2 class="h6 fw-bold mb-3">Danh sách Phụ huynh</h2>
+            <div id="parentsHost"></div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <div class="modal fade" id="studentModal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog">
+        <form class="modal-content" id="studentForm">
+          <div class="modal-header"><h5 class="modal-title h6 fw-bold">Thông tin học sinh</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+          <div class="modal-body row g-2">
+            <input type="hidden" id="stId" />
+            <div class="col-md-8"><label for="stName" class="form-label small fw-medium">Họ tên học sinh *</label><input type="text" class="form-control form-control-sm" id="stName" required /></div>
+            <div class="col-md-4"><label for="stGrade" class="form-label small fw-medium">Lớp (1–12) *</label><input type="number" class="form-control form-control-sm" id="stGrade" min="1" max="12" required /></div>
+            <div class="col-md-6"><label for="stParent" class="form-label small fw-medium">Phụ huynh</label><select class="form-select form-select-sm" id="stParent"></select></div>
+            <div class="col-md-6"><label for="stStatus" class="form-label small fw-medium">Trạng thái</label><select class="form-select form-select-sm" id="stStatus"><option value="active">Đang học</option><option value="paused">Tạm dừng</option><option value="dropped">Đã nghỉ</option></select></div>
+            <div class="col-md-12"><label for="stSchool" class="form-label small fw-medium">Trường học</label><input type="text" class="form-control form-control-sm" id="stSchool" /></div>
+            <div class="col-md-6"><label for="stDistrict" class="form-label small fw-medium">Quận/Huyện</label><select class="form-select form-select-sm" id="stDistrict"></select></div>
+            <div class="col-md-6"><label for="stWard" class="form-label small fw-medium">Phường/Xã</label><select class="form-select form-select-sm" id="stWard" disabled><option value="">Chọn quận trước</option></select></div>
+            <div class="col-md-12"><label for="stNotes" class="form-label small fw-medium">Ghi chú học tập</label><textarea class="form-control form-control-sm" id="stNotes" rows="2"></textarea></div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal">Đóng</button>
+            <button type="submit" class="btn gs-btn-primary btn-sm" id="stSaveBtn">Lưu học sinh</button>
+          </div>
+        </form>
+      </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="module" src="../../assets/js/pages/admin/students-parents.js"></script>
+  </body>
+</html>

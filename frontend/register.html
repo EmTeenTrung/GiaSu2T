@@ -3,90 +3,134 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>TutorFlow - Đăng ký Phụ huynh</title>
-    <link
-      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="./assets/css/app.css" />
+    <title>Đăng ký tài khoản — GiaSu2T</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="./assets/css/tokens.css" />
+    <link rel="stylesheet" href="./assets/css/main.css" />
   </head>
-  <body class="d-flex align-items-center justify-content-center py-5">
-    <div class="container">
-      <div class="row justify-content-center">
-        <div class="col-md-8 col-lg-6">
-          <div class="card shadow-sm border-0 rounded-4">
-            <div class="card-body p-4 p-md-5">
-              <div class="text-center mb-4">
-                <h1 class="h3 fw-bold text-primary mb-1">Đăng ký Phụ huynh</h1>
-                <p class="text-muted mb-0">
-                  Tạo tài khoản để quản lý hồ sơ học sinh và tìm gia sư
-                </p>
-              </div>
+  <body data-base-path="./">
+    <div id="publicHeader"></div>
 
-              <div id="registerAlert" class="alert d-none" role="alert"></div>
+    <main class="py-5">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-md-9 col-lg-7">
+            <div class="gs-card p-4">
+              <h1 class="h4 fw-bold mb-1">Đăng ký tài khoản GiaSu2T</h1>
+              <p class="text-secondary small mb-4">Chọn vai trò phù hợp để bắt đầu sử dụng hệ thống.</p>
 
-              <form id="registerForm" class="needs-validation" novalidate>
-                <div class="row g-3">
-                  <div class="col-md-6">
-                    <label for="regUsername" class="form-label">Tên đăng nhập (*)</label>
-                    <input id="regUsername" type="text" class="form-control" required />
-                    <div class="invalid-feedback">Vui lòng nhập username.</div>
+              <div class="alert alert-danger d-none small" id="registerErrorAlert" role="alert"></div>
+              <div class="alert alert-success d-none small" id="registerSuccessAlert" role="status"></div>
+
+              <form id="registerForm" hidden novalidate>
+                <div class="mb-3">
+                  <label class="form-label fw-medium d-block">Loại tài khoản</label>
+                  <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="radio" name="regRole" id="roleParent" value="parent" checked />
+                    <label class="form-check-label" for="roleParent">Phụ huynh tìm gia sư</label>
                   </div>
-                  <div class="col-md-6">
-                    <label for="regPassword" class="form-label">Mật khẩu (*)</label>
-                    <input
-                      id="regPassword"
-                      type="password"
-                      class="form-control"
-                      minlength="6"
-                      required
-                    />
-                    <div class="invalid-feedback">Mật khẩu tối thiểu 6 ký tự.</div>
-                  </div>
-                  <div class="col-12">
-                    <label for="regFullName" class="form-label">Họ và tên (*)</label>
-                    <input id="regFullName" type="text" class="form-control" required />
-                    <div class="invalid-feedback">Vui lòng nhập họ tên.</div>
-                  </div>
-                  <div class="col-md-6">
-                    <label for="regEmail" class="form-label">Email</label>
-                    <input id="regEmail" type="email" class="form-control" />
-                  </div>
-                  <div class="col-md-6">
-                    <label for="regPhone" class="form-label">Số điện thoại</label>
-                    <input id="regPhone" type="text" class="form-control" />
-                  </div>
-                  <div class="col-md-6">
-                    <label for="regOccupation" class="form-label">Nghề nghiệp</label>
-                    <input id="regOccupation" type="text" class="form-control" />
-                  </div>
-                  <div class="col-md-6">
-                    <label for="regAddress" class="form-label">Địa chỉ</label>
-                    <input id="regAddress" type="text" class="form-control" />
+                  <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="radio" name="regRole" id="roleTutor" value="tutor" />
+                    <label class="form-check-label" for="roleTutor">Đăng ký làm Gia sư (chờ duyệt)</label>
                   </div>
                 </div>
 
-                <button
-                  id="registerSubmitBtn"
-                  type="submit"
-                  class="btn btn-primary w-100 py-2 fw-semibold mt-4"
-                >
-                  Đăng ký tài khoản Phụ huynh
+                <div class="row g-3 mb-3">
+                  <div class="col-md-6">
+                    <label for="regFullName" class="form-label fw-medium">Họ và tên *</label>
+                    <input type="text" class="form-control" id="regFullName" autocomplete="name" maxlength="150" required />
+                  </div>
+                  <div class="col-md-6">
+                    <label for="regPhone" class="form-label fw-medium">Số điện thoại (tùy chọn)</label>
+                    <input type="tel" class="form-control" id="regPhone" placeholder="09xxxxxxxx" autocomplete="tel" maxlength="15" />
+                  </div>
+                  <div class="col-md-12">
+                    <label for="regEmail" class="form-label fw-medium">Email *</label>
+                    <input type="email" class="form-control" id="regEmail" autocomplete="email" maxlength="190" required />
+                  </div>
+                  <div class="col-md-6">
+                    <label for="regPassword" class="form-label fw-medium">Mật khẩu (6–128 ký tự) *</label>
+                    <input type="password" class="form-control" id="regPassword" autocomplete="new-password" minlength="6" maxlength="128" required />
+                  </div>
+                  <div class="col-md-6">
+                    <label for="regConfirmPassword" class="form-label fw-medium">Nhập lại mật khẩu *</label>
+                    <input type="password" class="form-control" id="regConfirmPassword" autocomplete="new-password" maxlength="128" required />
+                  </div>
+                </div>
+
+                <div id="tutorExtraFields" class="border-top pt-3 mb-3 d-none">
+                  <div class="small text-secondary mb-2">
+                    <i class="fa-solid fa-circle-info me-1"></i>Gia sư có thể đăng nhập sau khi đăng ký. Hồ sơ cần được duyệt trước khi nhận lớp.
+                  </div>
+                  <p id="regCatalogStatus" class="small text-secondary" aria-live="polite"></p>
+                  <div class="row g-3">
+                    <div class="col-md-8">
+                      <label for="regEducation" class="form-label small fw-medium">Trường / Trình độ học vấn</label>
+                      <input type="text" class="form-control form-control-sm" id="regEducation" placeholder="VD: ĐH Sư phạm TP.HCM" />
+                    </div>
+                    <div class="col-md-4">
+                      <label for="regYearsExp" class="form-label small fw-medium">Số năm KN</label>
+                      <input type="number" class="form-control form-control-sm" id="regYearsExp" min="0" max="255" value="0" />
+                    </div>
+                    <div class="col-md-4">
+                      <label for="regDistrict" class="form-label small fw-medium">Quận/Huyện *</label>
+                      <select class="form-select form-select-sm" id="regDistrict"></select>
+                    </div>
+                    <div class="col-md-4">
+                      <label for="regWard" class="form-label small fw-medium">Phường/Xã *</label>
+                      <select class="form-select form-select-sm" id="regWard" disabled><option value="">Chọn quận trước</option></select>
+                    </div>
+                    <div class="col-md-4">
+                      <label for="regHourlyRate" class="form-label small fw-medium">Học phí mong muốn/giờ *</label>
+                      <input type="number" class="form-control form-control-sm" id="regHourlyRate" min="0" step="0.01" value="200000" />
+                    </div>
+                    <div class="col-md-12">
+                      <label class="form-label small fw-medium d-block">Môn có thể dạy *</label>
+                      <div id="regSubjectsHost"></div>
+                    </div>
+                    <div class="col-md-12">
+                      <label class="form-label small fw-medium d-block">Khối lớp có thể dạy *</label>
+                      <div id="regGradesHost"></div>
+                    </div>
+                    <div class="col-md-12">
+                      <label class="form-label small fw-medium d-block">Hình thức dạy *</label>
+                      <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="checkbox" name="regMode" id="modeHome" value="home" checked />
+                        <label class="form-check-label small" for="modeHome">Tại nhà</label>
+                      </div>
+                      <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="checkbox" name="regMode" id="modeOnline" value="online" />
+                        <label class="form-check-label small" for="modeOnline">Online</label>
+                      </div>
+                    </div>
+                    <div class="col-md-12">
+                      <label for="regBio" class="form-label small fw-medium">Giới thiệu ngắn</label>
+                      <textarea class="form-control form-control-sm" id="regBio" rows="2"></textarea>
+                    </div>
+                  </div>
+                </div>
+
+                <button type="submit" class="btn gs-btn-primary w-100" id="registerSubmitBtn">
+                  Tạo tài khoản
                 </button>
               </form>
 
-              <div class="text-center mt-4 small">
-                Đã có tài khoản?
-                <a href="./login.html" class="fw-semibold text-decoration-none">
-                  Đăng nhập
-                </a>
+              <div class="text-center small mt-3">
+                Đã có tài khoản? <a href="./login.html">Đăng nhập ngay</a>
               </div>
             </div>
           </div>
         </div>
       </div>
-    </div>
+    </main>
 
-    <script type="module" src="./assets/js/auth.js"></script>
+    <div id="publicFooter"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="module" src="./assets/js/pages/public/auth.js"></script>
   </body>
 </html>

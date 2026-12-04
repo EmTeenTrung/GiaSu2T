@@ -1,36 +1,21 @@
-import express from "express";
-const router = express.Router();
+import { Router } from "express";
+import { endpoint } from "../controllers/httpController.js";
+import { auth, rateLimit } from "../middlewares/authMiddleware.js";
+import * as account from "../services/authService.js";
+import * as admin from "../services/adminService.js";
 
-import {
-  register,
-  login,
-  logout,
-  getMe,
-  changePassword,
-  forgotPassword,
-  resetPassword,
-} from "../controllers/authController.js";
-import authMiddleware from "../middlewares/authMiddleware.js";
-import roleMiddleware from "../middlewares/roleMiddleware.js";
+const router = Router();
+const member = auth();
+const allowPasswordChange = auth(true);
 
-router.post("/register", register);
-router.post("/login", login);
-router.post("/forgot-password", forgotPassword);
-router.post("/reset-password", resetPassword);
-
-router.post("/logout", authMiddleware, logout);
-router.get("/me", authMiddleware, getMe);
-router.patch("/change-password", authMiddleware, changePassword);
-
-router.get(
-  "/manager-only",
-  authMiddleware,
-  roleMiddleware("MANAGER"),
-  (req, res) => {
-    res.json({
-      message: "Chào quản lý! Bạn có quyền truy cập.",
-    });
-  },
-);
+router.post("/auth/login", rateLimit(30, 900000), endpoint(account.login));
+router.post("/auth/register", rateLimit(20, 900000), endpoint(account.register, 201));
+router.get("/auth/me", allowPasswordChange, endpoint(account.me));
+router.patch("/auth/me", member, endpoint(account.updateProfile));
+router.post("/auth/logout", allowPasswordChange, endpoint(account.logout));
+router.post("/auth/change-password", allowPasswordChange, endpoint(account.changePassword));
+router.post("/admin/users", member, endpoint(account.createAccount, 201));
+router.get("/admin/users", member, endpoint(admin.adminList("users")));
+router.patch("/admin/users/:id", member, endpoint(admin.updateUser));
 
 export default router;

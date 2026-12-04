@@ -1,0 +1,48 @@
+@import url("https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap");
+
+:root {
+  /* ===== Warm Coral & Soft Blush Palette ===== */
+  --gs-primary: #ff5a5f;
+  --gs-primary-hover: #e8484e;
+  --gs-primary-soft: #fff1f2;
+  --gs-blush-deep: #ffe4e6;
+  --gs-accent: #ff5a5f;
+  --gs-accent-soft: #fff1f2;
+
+  --gs-success: #059669;
+  --gs-warning: #d97706;
+  --gs-danger: #dc2626;
+  --gs-info: #0284c7;
+
+  --gs-bg: #ffffff;
+  --gs-surface: #ffffff;
+  --gs-surface-band: #fff8f8;
+  --gs-border: #f1e4e6;
+  --gs-text: #18181b;
+  --gs-text-muted: #52525b;
+  --gs-text-light: #71717a;
+
+  --gs-sidebar-width: 260px;
+  --gs-topbar-height: 72px;
+  --gs-radius-sm: 10px;
+  --gs-radius-md: 16px;
+  --gs-radius-lg: 24px;
+  --gs-radius-pill: 9999px;
+
+  --gs-shadow-sm: 0 4px 16px rgba(24, 24, 27, 0.05);
+  --gs-shadow-md: 0 14px 36px rgba(24, 24, 27, 0.08);
+  --gs-shadow-lg: 0 22px 48px rgba(24, 24, 27, 0.12);
+
+  /* ===== Slow, Silky Blur Motion ===== */
+  --gs-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --gs-ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --gs-duration-fast: 220ms;
+  --gs-duration-normal: 340ms;
+  --gs-duration-slow: 600ms;
+  --gs-duration-reveal: 780ms;
+  --gs-focus-ring: 0 0 0 3px rgba(255, 90, 95, 0.25);
+
+  --gs-font: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --gs-text-compact: 0.9375rem;
+  --gs-control-height: 2.5rem;
+}

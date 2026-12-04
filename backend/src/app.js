@@ -1,64 +1,33 @@
 import express from "express";
 import cors from "cors";
-import db from "./config/database.js";
-import authRoutes from "./routes/authRoutes.js";
-import adminUserRoutes from "./routes/adminUserRoutes.js";
-import dashboardRoutes from "./routes/dashboardRoutes.js";
-import subjectRoutes from "./routes/subjectRoutes.js";
-import studentRoutes from "./routes/studentRoutes.js";
-import tutorRoutes from "./routes/tutorRoutes.js";
-import parentRoutes from "./routes/parentRoutes.js";
-import studentParentRoutes from "./routes/studentParentRoutes.js";
-import learningRequestRoutes from "./routes/learningRequestRoutes.js";
-import matchingRoutes from "./routes/matchingRoutes.js";
+import { fileURLToPath } from "node:url";
+import apiRoutes from "./routes/index.js";
+import { getStatus, getDatabaseStatus } from "./controllers/healthController.js";
+import { handleError } from "./middlewares/errorHandler.js";
+
+const frontendDirectory = fileURLToPath(new URL("../../frontend/", import.meta.url));
 
 const app = express();
-
-app.use(cors());
-app.use(express.json());
-
-app.get("/", (req, res) => {
-  res.json({
-    message: "Welcome to TutorFlow API!",
-    status: "Running",
-  });
-});
-
-// Kiểm tra kết nối MySQL
-app.get("/api/health/db", async (req, res) => {
-  try {
-    const [rows] = await db.query("SELECT DATABASE() AS database_name");
-
-    res.json({
-      status: "Connected",
-      database: rows[0].database_name,
-    });
-  } catch (error) {
-    res.status(500).json({
-      status: "Disconnected",
-      message: error.message,
-    });
-  }
-});
-
-app.use("/api/auth", authRoutes);
-
-app.use("/api/admin", adminUserRoutes);
-
-app.use("/api/dashboard", dashboardRoutes);
-
-app.use("/api/subjects", subjectRoutes);
-
-app.use("/api/students", studentRoutes);
-
-app.use("/api/tutors", tutorRoutes);
-
-app.use("/api/parents", parentRoutes);
-
-app.use("/api/student-parents", studentParentRoutes);
-
-app.use("/api/learning-requests", learningRequestRoutes);
-
-app.use("/api/matching", matchingRoutes);
+app.disable("x-powered-by");
+// Chỉ bật ở cấu hình HTTPS, nơi Caddy là proxy duy nhất và app không publish cổng.
+if (process.env.TRUST_CADDY_PROXY === "1") app.set("trust proxy", 1);
+app.use(
+  cors({
+    origin(origin, callback) {
+      const allowed = (process.env.FRONTEND_ORIGIN ?? "http://localhost:3000")
+        .split(",")
+        .map((value) => value.trim());
+      callback(null, !origin || allowed.includes(origin));
+    },
+  }),
+);
+app.use(express.json({ limit: "64kb" }));
+app.get("/health", getStatus);
+app.get(["/ready", "/api/health/db"], getDatabaseStatus);
+app.use("/api", apiRoutes);
+app.use("/demo", express.static(frontendDirectory));
+app.use(express.static(frontendDirectory));
+app.use((req, res) => res.status(404).json({ error: { code: "NOT_FOUND", message: "Không tìm thấy API" } }));
+app.use(handleError);
 
 export default app;

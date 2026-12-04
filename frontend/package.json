@@ -1,0 +1,9 @@
+{
+  "name": "giasu2t-frontend",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "check": "node scripts/check.mjs"
+  }
+}

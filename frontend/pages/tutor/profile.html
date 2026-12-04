@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hồ sơ Gia sư — GiaSu2T</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="../../assets/css/tokens.css" />
+    <link rel="stylesheet" href="../../assets/css/main.css" />
+    <link rel="stylesheet" href="../../assets/css/dashboard.css" />
+  </head>
+  <body data-base-path="../../">
+    <div class="gs-app-shell">
+      <div class="gs-sidebar-backdrop" id="sidebarBackdrop"></div>
+      <aside class="gs-sidebar" id="dashboardSidebar"></aside>
+      <div class="gs-main-wrap">
+        <header class="gs-topbar" id="dashboardTopbar"></header>
+        <main class="gs-content" id="pageContent">
+          <div class="gs-card p-3 mb-4" id="tutorStatusBanner"></div>
+
+          <div class="row g-4">
+            <div class="col-lg-7">
+              <form id="tutorProfileForm" class="gs-card p-4">
+                <h2 class="h6 fw-bold mb-3">Thông tin chuyên môn</h2>
+                <div class="row g-2">
+                  <div class="col-md-6"><label for="tpFullName" class="form-label small fw-medium">Họ tên *</label><input type="text" class="form-control form-control-sm" id="tpFullName" required /></div>
+                  <div class="col-md-6"><label for="tpPhone" class="form-label small fw-medium">Số điện thoại *</label><input type="tel" class="form-control form-control-sm" id="tpPhone" required /></div>
+                  <div class="col-md-6"><label for="tpEmail" class="form-label small fw-medium">Email</label><input type="email" class="form-control form-control-sm" id="tpEmail" disabled /></div>
+                  <div class="col-md-6"><label for="tpEducation" class="form-label small fw-medium">Trường / Trình độ</label><input type="text" class="form-control form-control-sm" id="tpEducation" /></div>
+                  <div class="col-md-4"><label for="tpYearsExp" class="form-label small fw-medium">Số năm KN</label><input type="number" class="form-control form-control-sm" id="tpYearsExp" min="0" /></div>
+                  <div class="col-md-4"><label for="tpHourlyRate" class="form-label small fw-medium">Học phí đề xuất/h *</label><input type="number" class="form-control form-control-sm" id="tpHourlyRate" min="50000" step="10000" required /></div>
+                  <div class="col-md-4"><label class="form-label small fw-medium d-block">Hình thức dạy</label>
+                    <div class="form-check form-check-inline"><input class="form-check-input" type="checkbox" name="tpMode" id="tpModeHome" value="home" /><label class="form-check-label small" for="tpModeHome">Tại nhà</label></div>
+                    <div class="form-check form-check-inline"><input class="form-check-input" type="checkbox" name="tpMode" id="tpModeOnline" value="online" /><label class="form-check-label small" for="tpModeOnline">Online</label></div>
+                  </div>
+                  <div class="col-md-6"><label for="tpDistrict" class="form-label small fw-medium">Quận chính</label><select class="form-select form-select-sm" id="tpDistrict"></select></div>
+                  <div class="col-md-6"><label for="tpWard" class="form-label small fw-medium">Phường chính</label><select class="form-select form-select-sm" id="tpWard" disabled><option value="">Chọn quận trước</option></select></div>
+                  <div class="col-12"><label class="form-label small fw-medium d-block">Môn dạy *</label><div id="tpSubjectsHost"></div></div>
+                  <div class="col-12"><label class="form-label small fw-medium d-block">Khối lớp nhận dạy *</label><div id="tpGradesHost"></div></div>
+                  <div class="col-12"><label for="tpBio" class="form-label small fw-medium">Giới thiệu bản thân</label><textarea class="form-control form-control-sm" id="tpBio" rows="3"></textarea></div>
+                </div>
+                <button type="submit" class="btn gs-btn-primary btn-sm mt-3" id="tpSaveBtn">Lưu hồ sơ</button>
+              </form>
+            </div>
+
+            <div class="col-lg-5">
+              <div class="gs-card p-4 mb-4">
+                <h2 class="h6 fw-bold mb-3">Lịch rảnh hàng tuần</h2>
+                <form id="tpAvailabilityForm" class="row g-2 mb-3">
+                  <div class="col-4"><select class="form-select form-select-sm" id="availWeekday"><option value="1">Thứ 2</option><option value="2">Thứ 3</option><option value="3">Thứ 4</option><option value="4">Thứ 5</option><option value="5">Thứ 6</option><option value="6">Thứ 7</option><option value="7">Chủ nhật</option></select></div>
+                  <div class="col-3"><input type="time" class="form-control form-control-sm" id="availStart" value="18:00" required /></div>
+                  <div class="col-3"><input type="time" class="form-control form-control-sm" id="availEnd" value="21:00" required /></div>
+                  <div class="col-2"><button type="submit" class="btn gs-btn-primary btn-sm w-100">+</button></div>
+                </form>
+                <div id="tpAvailabilityHost"></div>
+              </div>
+
+              <div class="gs-card p-4">
+                <h2 class="h6 fw-bold mb-3">Khu vực nhận dạy thêm</h2>
+                <form id="tpAreaForm" class="row g-2 mb-3">
+                  <div class="col-5"><select class="form-select form-select-sm" id="tpAreaDistrict"></select></div>
+                  <div class="col-5"><select class="form-select form-select-sm" id="tpAreaWard" disabled><option value="">Chọn quận trước</option></select></div>
+                  <div class="col-2"><button type="submit" class="btn gs-btn-primary btn-sm w-100">+</button></div>
+                </form>
+                <div id="tpAreasHost"></div>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="module" src="../../assets/js/pages/tutor/profile.js"></script>
+  </body>
+</html>

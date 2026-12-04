@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lớp học &amp; Báo cáo — GiaSu2T</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="../../assets/css/tokens.css" />
+    <link rel="stylesheet" href="../../assets/css/main.css" />
+    <link rel="stylesheet" href="../../assets/css/dashboard.css" />
+  </head>
+  <body data-base-path="../../">
+    <div class="gs-app-shell">
+      <div class="gs-sidebar-backdrop" id="sidebarBackdrop"></div>
+      <aside class="gs-sidebar" id="dashboardSidebar"></aside>
+      <div class="gs-main-wrap">
+        <header class="gs-topbar" id="dashboardTopbar"></header>
+        <main class="gs-content" id="pageContent">
+          <div id="parentClassesHost"></div>
+
+          <form id="parentCrForm" class="gs-card p-3 mb-4 mt-4">
+            <h2 class="h6 fw-bold mb-3">Gửi yêu cầu nghỉ học / đổi lịch / học bù</h2>
+            <div class="row g-2">
+              <div class="col-md-5"><label for="pCrSession" class="form-label small fw-medium">Chọn buổi học *</label><select class="form-select form-select-sm" id="pCrSession"></select></div>
+              <div class="col-md-3">
+                <label for="pCrType" class="form-label small fw-medium">Loại yêu cầu</label>
+                <select class="form-select form-select-sm" id="pCrType">
+                  <option value="reschedule">Đổi lịch</option>
+                  <option value="absence">Xin nghỉ học</option>
+                  <option value="makeup">Xin học bù</option>
+                </select>
+              </div>
+              <div class="col-md-4" id="pCrProposedWrap"><label for="pCrProposedStart" class="form-label small fw-medium">Thời gian mới đề xuất *</label><input type="datetime-local" class="form-control form-control-sm" id="pCrProposedStart" /></div>
+              <div class="col-md-10"><label for="pCrReason" class="form-label small fw-medium">Lý do *</label><input type="text" class="form-control form-control-sm" id="pCrReason" required /></div>
+              <div class="col-md-2 d-flex align-items-end"><button type="submit" class="btn gs-btn-primary btn-sm w-100">Gửi yêu cầu</button></div>
+            </div>
+          </form>
+
+          <div class="gs-card p-3">
+            <h2 class="h6 fw-bold mb-3">Lịch sử yêu cầu thay đổi lịch</h2>
+            <div id="parentCrHost"></div>
+          </div>
+        </main>
+      </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="module" src="../../assets/js/pages/parent/classes.js"></script>
+  </body>
+</html>

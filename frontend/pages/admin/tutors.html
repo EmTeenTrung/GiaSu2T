@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quản lý Gia sư — GiaSu2T</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="../../assets/css/tokens.css" />
+    <link rel="stylesheet" href="../../assets/css/main.css" />
+    <link rel="stylesheet" href="../../assets/css/dashboard.css" />
+  </head>
+  <body data-base-path="../../">
+    <div class="gs-app-shell">
+      <div class="gs-sidebar-backdrop" id="sidebarBackdrop"></div>
+      <aside class="gs-sidebar" id="dashboardSidebar"></aside>
+      <div class="gs-main-wrap">
+        <header class="gs-topbar" id="dashboardTopbar"></header>
+        <main class="gs-content" id="pageContent">
+          <form id="adminTutorFilterForm" class="gs-card p-3 mb-3">
+            <div class="row g-3 align-items-end">
+              <div class="col-md-6">
+                <label class="form-label" for="adminTutorKw">Tìm gia sư</label>
+                <input type="search" class="form-control" id="adminTutorKw" placeholder="Tên hoặc trường" />
+              </div>
+              <div class="col-md-4">
+                <label class="form-label" for="adminTutorStatus">Trạng thái hồ sơ</label>
+                <select class="form-select form-select-sm" id="adminTutorStatus">
+                  <option value="">Tất cả trạng thái hồ sơ</option>
+                  <option value="pending">Chờ duyệt</option>
+                  <option value="approved">Đã duyệt</option>
+                  <option value="rejected">Từ chối</option>
+                </select>
+              </div>
+              <div class="col-md-2"><button type="submit" class="btn gs-btn-primary btn-sm w-100">Lọc</button></div>
+            </div>
+          </form>
+          <div class="gs-card p-3" id="adminTutorsHost"></div>
+        </main>
+      </div>
+    </div>
+
+    <div class="modal fade" id="tutorReviewModal" tabindex="-1" aria-hidden="true" aria-labelledby="tutorReviewTitle">
+      <div class="modal-dialog modal-dialog-centered">
+        <form class="modal-content" id="tutorReviewForm">
+          <div class="modal-header"><h5 id="tutorReviewTitle" class="modal-title h6 fw-bold">Xét duyệt hồ sơ gia sư</h5><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button></div>
+          <div class="modal-body">
+            <input type="hidden" id="revTutorId" />
+            <div class="small text-secondary mb-3" id="revTutorSummary"></div>
+            <div class="mb-2">
+              <label for="revTutorStatus" class="form-label small fw-medium">Trạng thái xét duyệt</label>
+              <select class="form-select form-select-sm" id="revTutorStatus">
+                <option value="approved">Duyệt hồ sơ (approved)</option>
+                <option value="pending">Chờ duyệt (pending)</option>
+                <option value="rejected">Từ chối (rejected)</option>
+              </select>
+            </div>
+            <div class="mb-2">
+              <label for="revPayRate" class="form-label small fw-medium">Mức chi trả nội bộ (VNĐ/giờ)</label>
+              <input type="number" class="form-control form-control-sm" id="revPayRate" min="0" step="0.01" />
+              <div class="form-text">Để trống để giữ mức đang lưu. Khi duyệt, mức trả phải lớn hơn 0.</div>
+              <div class="text-danger small" id="revError" role="alert"></div>
+            </div>
+            <div>
+              <label for="revRejectReason" class="form-label small fw-medium">Lý do từ chối (bắt buộc nếu Từ chối)</label>
+              <textarea class="form-control form-control-sm" id="revRejectReason" rows="2"></textarea>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal">Đóng</button>
+            <button type="submit" class="btn gs-btn-primary btn-sm" id="revSaveBtn">Lưu quyết định</button>
+          </div>
+        </form>
+      </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="module" src="../../assets/js/pages/admin/tutors.js"></script>
+  </body>
+</html>

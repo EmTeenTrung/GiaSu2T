@@ -1,47 +1,18 @@
-import express from "express";
+import { Router } from "express";
+import { endpoint } from "../controllers/httpController.js";
+import { auth } from "../middlewares/authMiddleware.js";
+import * as matching from "../services/matchingService.js";
 
-import {
-  recommendTutors,
-  getRequestRecommendations,
-  approveTutorRecommendation,
-  rejectTutorRecommendation,
-} from "../controllers/matchingController.js";
+const router = Router();
+const member = auth();
 
-import authMiddleware from "../middlewares/authMiddleware.js";
-import roleMiddleware from "../middlewares/roleMiddleware.js";
-
-const router = express.Router();
-
-// Chạy Matching Engine tạo danh sách đề xuất gia sư cho learning request
-router.post(
-  "/learning-requests/:requestId/recommend",
-  authMiddleware,
-  roleMiddleware("MANAGER", "STAFF"),
-  recommendTutors,
-);
-
-// Lấy danh sách đề xuất gia sư của learning request
-router.get(
-  "/learning-requests/:requestId/recommendations",
-  authMiddleware,
-  roleMiddleware("MANAGER", "STAFF"),
-  getRequestRecommendations,
-);
-
-// Duyệt một đề xuất gia sư
-router.patch(
-  "/recommendations/:recommendationId/approve",
-  authMiddleware,
-  roleMiddleware("MANAGER", "STAFF"),
-  approveTutorRecommendation,
-);
-
-// Từ chối một đề xuất gia sư
-router.patch(
-  "/recommendations/:recommendationId/reject",
-  authMiddleware,
-  roleMiddleware("MANAGER", "STAFF"),
-  rejectTutorRecommendation,
-);
+router.get("/match-requests", member, endpoint(matching.listRequests));
+router.post("/match-requests", member, endpoint(matching.createRequest, 201));
+router.get("/match-requests/:id", member, endpoint(matching.getRequest));
+router.post("/admin/match-requests/:id/generate", member, endpoint(matching.generate));
+for (const action of ["approve", "reject", "select", "confirm"]) {
+  const prefix = ["approve", "reject"].includes(action) ? "/admin" : "";
+  router.post(prefix + "/match-suggestions/:id/" + action, member, endpoint(matching.moveSuggestion(action)));
+}
 
 export default router;

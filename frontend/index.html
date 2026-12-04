@@ -3,78 +3,86 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>TutorFlow - Thông tin tài khoản</title>
-    <link
-      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="./assets/css/app.css" />
+    <title>GiaSu2T — Hệ thống quản lý trung tâm gia sư</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="./assets/css/tokens.css" />
+    <link rel="stylesheet" href="./assets/css/main.css" />
   </head>
-  <body class="py-4">
-    <div class="container">
-      <div class="d-flex justify-content-between align-items-center mb-4">
-        <h1 class="h4 fw-bold text-primary mb-0">TutorFlow - Tài khoản hiện tại</h1>
-        <div>
-          <a href="./login.html" class="btn btn-outline-primary btn-sm me-2">Đăng nhập</a>
-          <button id="logoutBtn" type="button" class="btn btn-outline-danger btn-sm">
-            Đăng xuất
-          </button>
-        </div>
-      </div>
+  <body data-base-path="./">
+    <div id="publicHeader"></div>
 
-      <div id="indexAlert" class="alert d-none" role="alert"></div>
-
-      <section id="authDashboard" class="card shadow-sm border-0 rounded-4 mb-4">
-        <div class="card-body p-4">
-          <h2 class="h5 fw-semibold mb-3">Thông tin xác thực</h2>
-          <dl class="row mb-3">
-            <dt class="col-sm-3">User ID</dt>
-            <dd class="col-sm-9" id="infoUserId">-</dd>
-            <dt class="col-sm-3">Username</dt>
-            <dd class="col-sm-9" id="infoUsername">-</dd>
-            <dt class="col-sm-3">Họ tên</dt>
-            <dd class="col-sm-9" id="infoFullName">-</dd>
-            <dt class="col-sm-3">Vai trò</dt>
-            <dd class="col-sm-9" id="infoRoles">-</dd>
-          </dl>
-          <div id="portalLinks"></div>
+    <main class="gs-home">
+      <section class="gs-home-search" aria-labelledby="homeTitle">
+        <div class="gs-hero-bg" aria-hidden="true"></div>
+        <div class="container">
+          <h1 id="homeTitle">Tìm gia sư cho bạn</h1>
+          <form action="./tutors.html" method="get" class="gs-home-search-form" role="search">
+            <label for="homeKeyword" class="visually-hidden">Tên gia sư hoặc môn học</label>
+            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+            <input id="homeKeyword" name="keyword" type="search" maxlength="120" placeholder="Tên gia sư hoặc môn học" />
+            <button type="submit" class="btn gs-btn-primary">Tìm gia sư</button>
+          </form>
+          <nav id="homeSubjectsHost" class="gs-home-subjects" aria-label="Tìm theo môn học"></nav>
         </div>
       </section>
 
-      <section
-        id="changePasswordCard"
-        class="card shadow-sm border-0 rounded-4 d-none"
-      >
-        <div class="card-body p-4">
-          <h2 class="h5 fw-semibold mb-3">Đổi mật khẩu</h2>
-          <form id="changePasswordForm" class="row g-3">
-            <div class="col-md-5">
-              <label for="currentPassword" class="form-label">Mật khẩu hiện tại</label>
-              <input
-                id="currentPassword"
-                type="password"
-                class="form-control"
-                required
-              />
+      <section class="container py-5" aria-labelledby="featuredTitle">
+        <div class="d-flex justify-content-between align-items-center gap-3 mb-4">
+          <h2 id="featuredTitle" class="h4 fw-bold mb-0">Gia sư tiêu biểu</h2>
+          <a href="./tutors.html" class="btn btn-outline-primary btn-sm flex-shrink-0">Xem tất cả</a>
+        </div>
+        <div id="homeTutorsHost"></div>
+      </section>
+
+      <section class="container gs-home-consult-section" aria-labelledby="consultTitle">
+        <div class="gs-home-consult">
+          <div>
+            <h2 id="consultTitle" class="h3 fw-bold mb-3">Tư vấn tìm gia sư</h2>
+            <p class="text-secondary mb-0">Cho chúng tôi biết môn học, khối lớp và thời gian phù hợp. Trung tâm sẽ liên hệ để tư vấn gia sư cho con.</p>
+          </div>
+          <form id="leadForm" class="gs-card gs-home-lead" novalidate>
+            <div>
+              <label for="leadName" class="form-label fw-medium">Họ tên *</label>
+              <input type="text" class="form-control" id="leadName" autocomplete="name" aria-describedby="leadNameError" required />
+              <div class="invalid-feedback" id="leadNameError"></div>
             </div>
-            <div class="col-md-5">
-              <label for="newPassword" class="form-label">Mật khẩu mới</label>
-              <input
-                id="newPassword"
-                type="password"
-                class="form-control"
-                minlength="6"
-                required
-              />
+            <div>
+              <label for="leadPhone" class="form-label fw-medium">Số điện thoại *</label>
+              <input type="tel" class="form-control" id="leadPhone" autocomplete="tel" placeholder="09xxxxxxxx" aria-describedby="leadPhoneError" required />
+              <div class="invalid-feedback" id="leadPhoneError"></div>
             </div>
-            <div class="col-md-2 d-flex align-items-end">
-              <button type="submit" class="btn btn-warning w-100">Đổi mật khẩu</button>
+            <div>
+              <label for="leadSubject" class="form-label fw-medium">Môn học</label>
+              <select class="form-select" id="leadSubject"><option value="">Chọn môn học</option></select>
             </div>
+            <div>
+              <label for="leadGrade" class="form-label fw-medium">Khối lớp (1–12)</label>
+              <input type="number" class="form-control" id="leadGrade" min="1" max="12" aria-describedby="leadGradeError" />
+              <div class="invalid-feedback" id="leadGradeError"></div>
+            </div>
+            <div class="gs-home-lead-wide">
+              <label for="leadEmail" class="form-label fw-medium">Email (tùy chọn)</label>
+              <input type="email" class="form-control" id="leadEmail" autocomplete="email" aria-describedby="leadEmailError" />
+              <div class="invalid-feedback" id="leadEmailError"></div>
+            </div>
+            <div class="gs-home-lead-wide">
+              <label for="leadNeed" class="form-label fw-medium">Nhu cầu học</label>
+              <textarea class="form-control" id="leadNeed" rows="3" placeholder="VD: Toán lớp 8, hai buổi tối mỗi tuần"></textarea>
+            </div>
+            <div id="leadErrorBox" class="gs-home-lead-wide alert alert-danger d-none mb-0" role="alert"></div>
+            <button type="submit" class="gs-home-lead-wide btn gs-btn-primary" id="leadSubmitBtn">Gửi yêu cầu tư vấn</button>
           </form>
         </div>
       </section>
-    </div>
+    </main>
 
-    <script type="module" src="./assets/js/auth.js"></script>
+    <div id="publicFooter"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="module" src="./assets/js/pages/public/home.js"></script>
   </body>
 </html>

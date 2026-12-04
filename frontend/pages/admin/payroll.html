@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bảng lương gia sư — GiaSu2T</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="../../assets/css/tokens.css" />
+    <link rel="stylesheet" href="../../assets/css/main.css" />
+    <link rel="stylesheet" href="../../assets/css/dashboard.css" />
+  </head>
+  <body data-base-path="../../">
+    <div class="gs-app-shell">
+      <div class="gs-sidebar-backdrop" id="sidebarBackdrop"></div>
+      <aside class="gs-sidebar" id="dashboardSidebar"></aside>
+      <div class="gs-main-wrap">
+        <header class="gs-topbar" id="dashboardTopbar"></header>
+        <main class="gs-content" id="pageContent">
+          <form id="newPeriodForm" class="gs-card p-3 mb-4 d-flex flex-wrap gap-2 align-items-center">
+            <label for="newPeriodMonth" class="small fw-semibold mb-0">Mở kỳ lương tháng:</label>
+            <input type="month" class="form-control form-control-sm" style="width:180px" id="newPeriodMonth" value="2027-01" required />
+            <button type="submit" class="btn gs-btn-primary btn-sm">+ Tạo kỳ lương</button>
+          </form>
+          <div id="payrollHost"></div>
+        </main>
+      </div>
+    </div>
+
+    <div class="modal fade" id="payrollPayModal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <form class="modal-content" id="payrollPayForm">
+          <div class="modal-header"><h5 class="modal-title h6 fw-bold">Xác nhận chi trả lương</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+          <div class="modal-body">
+            <input type="hidden" id="prItemId" />
+            <div class="mb-2"><label for="prMethod" class="form-label small fw-medium">Hình thức trả</label><select class="form-select form-select-sm" id="prMethod"><option value="transfer">Chuyển khoản</option><option value="cash">Tiền mặt</option></select></div>
+            <div><label for="prRef" class="form-label small fw-medium">Mã giao dịch / Chứng từ *</label><input type="text" class="form-control form-control-sm" id="prRef" placeholder="VD: VCB-20261203-009" required /></div>
+          </div>
+          <div class="modal-footer"><button type="submit" class="btn gs-btn-primary btn-sm">Xác nhận đã trả</button></div>
+        </form>
+      </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="module" src="../../assets/js/pages/admin/payroll.js"></script>
+  </body>
+</html>
