@@ -1,3 +1,5 @@
+import { sqlPage } from './sqlPage.js';
+
 export async function createChat(conn, userId, token) {
   const [result] = await conn.execute(
     `
@@ -55,10 +57,9 @@ export async function chatMessages(conn, id, page) {
       WHERE
         chat_session_id = ?
       ORDER BY id DESC
-      LIMIT ?
-      OFFSET ?
+      ${sqlPage(page)}
     `,
-    [id, page.page_size, page.offset],
+    [id],
   );
 
   return { rows, total };

@@ -1,3 +1,5 @@
+import { sqlPage } from './sqlPage.js';
+
 export async function archiveStudent(conn, studentId) {
   await conn.execute(
     `
@@ -61,10 +63,9 @@ export async function listStudents(conn, admin, parentId, page) {
         ps.parent_user_id,
         ps.relation ${filter}
       ORDER BY s.id DESC
-      LIMIT ?
-      OFFSET ?
+      ${sqlPage(page)}
     `,
-    [admin, parentId, page.page_size, page.offset],
+    [admin, parentId],
   );
 
   return { rows, total };

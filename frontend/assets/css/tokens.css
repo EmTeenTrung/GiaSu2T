@@ -1,13 +1,14 @@
 @import url("https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap");
 
 :root {
-  /* ===== Warm Coral & Soft Blush Palette ===== */
-  --gs-primary: #ff5a5f;
-  --gs-primary-hover: #e8484e;
-  --gs-primary-soft: #fff1f2;
-  --gs-blush-deep: #ffe4e6;
-  --gs-accent: #ff5a5f;
-  --gs-accent-soft: #fff1f2;
+  /* ===== Bảng màu xanh dương ===== */
+  --gs-primary: #1d4ed8;
+  --gs-primary-rgb: 29, 78, 216;
+  --gs-primary-hover: #1e40af;
+  --gs-primary-soft: #eff6ff;
+  --gs-primary-tint: #dbeafe;
+  --gs-accent: #1d4ed8;
+  --gs-accent-soft: #eff6ff;
 
   --gs-success: #059669;
   --gs-warning: #d97706;
@@ -16,8 +17,8 @@
 
   --gs-bg: #ffffff;
   --gs-surface: #ffffff;
-  --gs-surface-band: #fff8f8;
-  --gs-border: #f1e4e6;
+  --gs-surface-band: #f4f8ff;
+  --gs-border: #dbe5f4;
   --gs-text: #18181b;
   --gs-text-muted: #52525b;
   --gs-text-light: #71717a;
@@ -40,7 +41,7 @@
   --gs-duration-normal: 340ms;
   --gs-duration-slow: 600ms;
   --gs-duration-reveal: 780ms;
-  --gs-focus-ring: 0 0 0 3px rgba(255, 90, 95, 0.25);
+  --gs-focus-ring: 0 0 0 3px rgba(var(--gs-primary-rgb), 0.25);
 
   --gs-font: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --gs-text-compact: 0.9375rem;

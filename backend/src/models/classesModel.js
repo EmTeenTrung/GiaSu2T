@@ -1,3 +1,5 @@
+import { sqlPage } from './sqlPage.js';
+
 const classScope = `
   FROM classes c
     JOIN students st ON st.id = c.student_id
@@ -61,10 +63,9 @@ export async function listClasses(conn, role, user, page) {
         ${classColumns}
       ${classScope}
       ORDER BY c.id DESC
-      LIMIT ?
-      OFFSET ?
+      ${sqlPage(page)}
     `,
-    [...args, page.page_size, page.offset],
+    [...args],
   );
 
   return { rows, total };

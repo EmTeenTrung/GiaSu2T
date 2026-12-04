@@ -1,3 +1,5 @@
+import { sqlPage } from './sqlPage.js';
+
 export async function period(conn, id, lock = false) {
   const [[row]] = await conn.execute(
     `
@@ -25,10 +27,9 @@ export async function periods(conn, page) {
         *
       FROM payroll_periods
       ORDER BY period_month DESC
-      LIMIT ?
-      OFFSET ?
+      ${sqlPage(page)}
     `,
-    [page.page_size, page.offset],
+    [],
   );
 
   return { rows, total };
@@ -176,10 +177,9 @@ export async function payrollItems(conn, actor, page, periodId = null) {
         p.status period_status ${from}
       ORDER BY p.period_month DESC,
         i.id
-      LIMIT ?
-      OFFSET ?
+      ${sqlPage(page)}
     `,
-    [...args, page.page_size, page.offset],
+    [...args],
   );
 
   return { rows, total };

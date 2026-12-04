@@ -1,6 +1,6 @@
 import dotenv from "dotenv";
 import { fileURLToPath } from "node:url";
-import { checkDemoTarget } from "./check-demo-target.js";
+import { checkDemoTarget } from './check-demo-target.js';
 
 dotenv.config({ path: fileURLToPath(new URL("../.env.giasu2t", import.meta.url)), quiet: true });
 dotenv.config({ quiet: true });
@@ -25,7 +25,7 @@ async function seedDemo() {
   // Chỉ INSERT: nếu lỗi, rollback toàn bộ; không sửa dữ liệu người dùng đã nhập.
   return transaction(async (conn) => {
     const [[admin]] = await conn.execute("SELECT id FROM users WHERE admin_flag = 1 FOR UPDATE");
-    assert(admin, "Cần tạo admin local trước bằng npm run admin:create");
+    assert(admin, "Cần tạo admin trước bằng npm run admin:create");
     const [[previous]] = await conn.execute("SELECT new_json FROM audit_logs WHERE action = ? LIMIT 1", [seedAction]);
     if (previous) return { already_seeded: true, ...previous.new_json };
     const emails = ["demo.parent1@example.test", "demo.parent2@example.test", "demo.tutor1@example.test", "demo.tutor2@example.test"];

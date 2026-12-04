@@ -1,3 +1,5 @@
+import { sqlPage } from './sqlPage.js';
+
 const publicTutorFields = `t.id,u.full_name,u.avatar_url,t.bio,t.education,t.years_experience,t.grade_levels,t.district_id,t.ward_id,
   t.hourly_rate,t.teaching_modes,t.gender,t.rating_avg,t.rating_count`;
 
@@ -73,10 +75,9 @@ export async function publicTutors(conn, filters, page, tutorId = null) {
         ${publicTutorFields} ${where}
       ORDER BY t.rating_avg DESC,
         t.id
-      LIMIT ?
-      OFFSET ?
+      ${sqlPage(page)}
     `,
-    [...inputs, page.page_size, page.offset],
+    [...inputs],
   );
 
   return { rows, total };
@@ -257,10 +258,9 @@ export async function listTutorApplications(conn, status, page) {
           OR t.status = ?
         )
       ORDER BY t.id DESC
-      LIMIT ?
-      OFFSET ?
+      ${sqlPage(page)}
     `,
-    [...values, page.page_size, page.offset],
+    [...values],
   );
 
   return { rows: await withSubjects(conn, rows), total };

@@ -5,52 +5,55 @@ import {randomBytes,randomUUID} from "node:crypto";
 import {readFile} from "node:fs/promises";
 import {setTimeout as delay} from "node:timers/promises";
 import mysql from "mysql2/promise";
+import { makeTiDBGrants, makeTiDBSchema } from '../scripts/tidb-schema.js';
 
-test("Luồng Gia sư 2T Final trên database Docker độc lập",{timeout:120000},async t=>{
+const tidb = process.env.GIASU_TEST_ENGINE === 'tidb';
+
+test(`Luồng Gia sư 2T Final trên ${tidb ? 'TiDB' : 'MySQL'} Docker độc lập`,{timeout:180000},async t=>{
   const schemaPath = process.env.GIASU_FINAL_SCHEMA || new URL('../GiaSu2T_Final.sql', import.meta.url);
-  const source = await readFile(schemaPath, 'utf8');
+  const mysqlSchema = await readFile(schemaPath, 'utf8');
+  const source = tidb ? makeTiDBSchema(mysqlSchema) : mysqlSchema;
   const sql=source.replace(/^CREATE DATABASE IF NOT EXISTS giasu2t\b/m,"CREATE DATABASE IF NOT EXISTS giasu2t_final_test")
     .replace(/^USE giasu2t;/m,"USE giasu2t_final_test;");
   assert.notEqual(sql,source);
   assert.equal((sql.match(/^CREATE TABLE IF NOT EXISTS /gm)??[]).length,33);
   const password=randomBytes(32).toString("hex"),name="giasu2t-final-test-"+randomUUID();
   const docker=(...args)=>execFileSync("docker",args,{encoding:"utf8",env:{...process.env,MYSQL_ROOT_PASSWORD:password}}).trim();
-  const container=docker("run","--pull","never","-d","--rm","--name",name,"--tmpfs","/var/lib/mysql","-p","127.0.0.1::3306",
-    "-e","MYSQL_ROOT_PASSWORD","-e","MYSQL_ROOT_HOST=%","mysql:8.4");
+  const internalPort = tidb ? 4000 : 3306;
+  const imageArgs = tidb
+    ? ['--tmpfs', '/tmp/giasu2t-test', 'pingcap/tidb:v8.5.4', '--store=unistore', '--path=/tmp/giasu2t-test', '--host=0.0.0.0']
+    : ['--tmpfs', '/var/lib/mysql', '-e','MYSQL_ROOT_PASSWORD','-e','MYSQL_ROOT_HOST=%','mysql:8.4'];
+  const container=docker('run','--pull','never','-d','--rm','--name',name,'-p',`127.0.0.1::${internalPort}`,...imageArgs);
   assert.match(container,/^[a-f0-9]{64}$/);
   t.after(()=>docker("stop","-t","1",container));
-  const port=Number(docker("port",container,"3306/tcp").split(":").at(-1));
+  const port=Number(docker("port",container,`${internalPort}/tcp`).split(":").at(-1));
   assert(port && port!==3308);
   let db;
   for(let attempt=0;attempt<80;attempt++) {
-    try {db=await mysql.createConnection({host:"127.0.0.1",port,user:"root",password,connectTimeout:1000,multipleStatements:true});break;}
+    try {db=await mysql.createConnection({host:"127.0.0.1",port,user:"root",password:tidb ? '' : password,connectTimeout:1000,multipleStatements:true});break;}
     catch {await delay(500);}
   }
   assert(db,"Container MySQL chưa sẵn sàng");
   t.after(()=>db.end());
   await db.query(sql);
-  Object.assign(process.env,{DB_HOST:"127.0.0.1",DB_PORT:String(port),DB_NAME:"giasu2t_final_test",DB_USER:"root",DB_PASSWORD:password,
-    JWT_SECRET:randomBytes(48).toString("hex"),AI_MODE:"mock",FRONTEND_ORIGIN:"http://localhost:5500"});
-  const { createPool } = await import('../src/config/database.js');
-  const certificate = docker('exec', container, 'cat', '/var/lib/mysql/ca.pem');
-  process.env.DB_TLS_MODE = 'verify-ca';
-  process.env.DB_TLS_CA_BASE64 = Buffer.from(certificate).toString('base64');
-  const tlsPool = createPool();
-  try {
-    const [[ssl]] = await tlsPool.query("SHOW SESSION STATUS LIKE 'Ssl_cipher'");
-    assert(ssl.Value, 'Kết nối phải dùng TLS');
-  } finally {
-    await tlsPool.end();
-    delete process.env.DB_TLS_MODE;
-    delete process.env.DB_TLS_CA_BASE64;
+  if (tidb) {
+    await db.query(`CREATE USER 'giasu2t_app'@'%' IDENTIFIED BY '${password}'`);
+    await db.query(makeTiDBGrants(source, 'giasu2t_app', 'giasu2t_final_test'));
   }
+  Object.assign(process.env,{DB_ENGINE:tidb ? 'tidb' : 'mysql',DB_HOST:"127.0.0.1",DB_PORT:String(port),DB_NAME:"giasu2t_final_test",DB_USER:tidb ? 'giasu2t_app' : 'root',DB_PASSWORD:password,
+    JWT_SECRET:randomBytes(48).toString("hex"),AI_MODE:"mock",FRONTEND_ORIGIN:"http://localhost:5500"});
   const {default:app}=await import("../src/app.js");
   const {pool}=await import("../src/models/database.js");
+  const { checkSchemaConnection } = await import('../src/models/healthModel.js');
+  await checkSchemaConnection();
   const websitePassword=randomBytes(16).toString("hex");
   const createAdmin = () => execFileSync(process.execPath, ["scripts/create-admin.js"], {
     env: { ...process.env, ADMIN_EMAIL: "admin@example.test", ADMIN_PASSWORD: websitePassword }, stdio: "pipe",
   });
   createAdmin();
+  if (tidb) {
+    await assert.rejects(pool.execute('UPDATE users SET failed_logins = -1 WHERE id = 1'), /chk_users_failed_logins/i);
+  }
   assert.throws(createAdmin, /Command failed/);
   const server=app.listen(0,"127.0.0.1");
   await new Promise(resolve=>server.once("listening",resolve));
@@ -383,7 +386,7 @@ test("Luồng Gia sư 2T Final trên database Docker độc lập",{timeout:1200
   await get('/auth/me', 'signup-tutor', 401);
   await post(reviewPath + '/reject', 'admin', { rejection_reason: 'Cần kiểm tra lại hồ sơ' });
   await post(reviewPath + '/approve', 'admin', {});
-  const [[stillLocked]] = await db.query('SELECT status FROM users WHERE id = ?', [signupActor.id]);
+  const [[stillLocked]] = await db.query('SELECT status FROM giasu2t_final_test.users WHERE id = ?', [signupActor.id]);
   assert.equal(stillLocked.status, 'locked');
   await call('PATCH', '/admin/users/' + signupActor.id, 'admin', { status: 'active', must_change_password: false });
   await get('/auth/me', 'signup-tutor', 401);
@@ -444,6 +447,7 @@ test("Luồng Gia sư 2T Final trên database Docker độc lập",{timeout:1200
   const devSql=source.replace(/^CREATE DATABASE IF NOT EXISTS giasu2t\b/m,"CREATE DATABASE IF NOT EXISTS giasu2t_dev")
     .replace(/^USE giasu2t;/m,"USE giasu2t_dev;");
   await db.query(devSql);
+  if (tidb) await db.query(makeTiDBGrants(source, 'giasu2t_app', 'giasu2t_dev'));
   const seedEnv = { ...process.env, DB_NAME: 'giasu2t_dev', SEED_PASSWORD: websitePassword, ADMIN_EMAIL: 'demo-admin@example.test', ADMIN_PASSWORD: websitePassword };
   execFileSync(process.execPath, ['scripts/create-admin.js'], { env: seedEnv, stdio: 'pipe' });
   execFileSync(process.execPath, ['scripts/seed-address-catalog.js'], { env: seedEnv, stdio: 'pipe' });

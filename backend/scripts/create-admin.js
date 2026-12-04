@@ -1,6 +1,6 @@
 import dotenv from "dotenv";
 import { fileURLToPath } from "node:url";
-import { checkDemoTarget } from "./check-demo-target.js";
+import { checkDemoTarget } from './check-demo-target.js';
 
 dotenv.config({ path: fileURLToPath(new URL("../.env.giasu2t", import.meta.url)), quiet: true });
 dotenv.config({ quiet: true });

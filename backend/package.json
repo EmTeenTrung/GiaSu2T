@@ -12,6 +12,7 @@
     "admin:create": "node scripts/create-admin.js",
     "seed:demo": "node scripts/seed-demo.js",
     "audit:db": "node scripts/audit-database.js",
+    "prepare:tidb": "node scripts/prepare-tidb.js",
     "seed:dev": "node scripts/seed-demo.js",
     "seed:addresses": "node scripts/seed-address-catalog.js"
   },

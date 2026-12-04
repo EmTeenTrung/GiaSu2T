@@ -1,3 +1,5 @@
+import { sqlPage } from './sqlPage.js';
+
 import { addressCity, addressDistricts } from "../config/addressCatalog.js";
 
 // Các bảng và cột động bên dưới chỉ lấy từ cấu hình do backend khai báo.
@@ -82,10 +84,9 @@ export async function listCatalog(conn, table, districtId, includeInactive, page
       WHERE
         ${filter}
       ORDER BY id
-      LIMIT ?
-      OFFSET ?
+      ${sqlPage(page)}
     `,
-    [...(selection?.values ?? []), ...filterParams, page.page_size, page.offset],
+    [...(selection?.values ?? []), ...filterParams],
   );
 
   return {

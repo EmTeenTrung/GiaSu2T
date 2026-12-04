@@ -1,3 +1,5 @@
+import { sqlPage } from './sqlPage.js';
+
 export async function matchRequest(conn, requestId, lock = false) {
   const [[row]] = await conn.execute(
     `
@@ -52,10 +54,9 @@ export async function listRequests(conn, role, userId, page) {
       SELECT
         r.* ${filter}
       ORDER BY r.id DESC
-      LIMIT ?
-      OFFSET ?
+      ${sqlPage(page)}
     `,
-    [...values, page.page_size, page.offset],
+    [...values],
   );
   return { rows, total };
 }

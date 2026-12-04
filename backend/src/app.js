@@ -9,8 +9,6 @@ const frontendDirectory = fileURLToPath(new URL("../../frontend/", import.meta.u
 
 const app = express();
 app.disable("x-powered-by");
-// Chỉ bật ở cấu hình HTTPS, nơi Caddy là proxy duy nhất và app không publish cổng.
-if (process.env.TRUST_CADDY_PROXY === "1") app.set("trust proxy", 1);
 app.use(
   cors({
     origin(origin, callback) {

@@ -1,3 +1,5 @@
+import { sqlPage } from './sqlPage.js';
+
 import { classAccessParams } from "./classesModel.js";
 
 export async function createChange(conn, values) {
@@ -63,10 +65,9 @@ export async function listChanges(conn, actor, page) {
       SELECT
         r.* ${from}
       ORDER BY r.id DESC
-      LIMIT ?
-      OFFSET ?
+      ${sqlPage(page)}
     `,
-    [...args, page.page_size, page.offset],
+    [...args],
   );
 
   return { rows, total };

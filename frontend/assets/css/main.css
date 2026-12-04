@@ -2,6 +2,12 @@
 :root {
   font-size: 100%;
   scroll-behavior: auto;
+  --bs-primary: var(--gs-primary);
+  --bs-primary-rgb: var(--gs-primary-rgb);
+  --bs-link-color: var(--gs-primary);
+  --bs-link-color-rgb: var(--gs-primary-rgb);
+  --bs-link-hover-color: var(--gs-primary-hover);
+  --bs-link-hover-color-rgb: 30, 64, 175;
 }
 
 @keyframes gsFadeUp {
@@ -89,11 +95,11 @@ h1, h2, h3, h4, h5, h6,
 }
 
 .text-primary {
-  color: var(--gs-primary, #ff5a5f) !important;
+  color: var(--gs-primary, #1d4ed8) !important;
 }
 
 .bg-primary {
-  background-color: var(--gs-primary, #ff5a5f) !important;
+  background-color: var(--gs-primary, #1d4ed8) !important;
 }
 
 .text-secondary {
@@ -126,13 +132,13 @@ body:has(> #publicFooter) {
 }
 
 a {
-  color: var(--gs-primary, #ff5a5f);
+  color: var(--gs-primary, #1d4ed8);
   text-decoration: none;
   transition: color var(--gs-duration-fast, 220ms) var(--gs-ease-out);
 }
 
 a:hover {
-  color: var(--gs-primary-hover, #e8484e);
+  color: var(--gs-primary-hover, #1e40af);
 }
 
 /* ===== Navbar & Footer ===== */
@@ -143,7 +149,7 @@ a:hover {
 }
 
 .public-navbar .navbar-brand {
-  color: var(--gs-primary, #ff5a5f) !important;
+  color: var(--gs-primary, #1d4ed8) !important;
   font-weight: 700 !important;
   letter-spacing: -0.02em;
 }
@@ -159,19 +165,19 @@ a:hover {
 }
 
 .public-navbar .nav-link:hover {
-  color: var(--gs-primary, #ff5a5f);
-  background-color: var(--gs-primary-soft, #fff1f2);
+  color: var(--gs-primary, #1d4ed8);
+  background-color: var(--gs-primary-soft, #eff6ff);
 }
 
 .public-navbar .nav-link.active {
-  color: var(--gs-primary, #ff5a5f) !important;
+  color: var(--gs-primary, #1d4ed8) !important;
   font-weight: 600 !important;
 }
 
 .public-footer {
-  background-color: #fff8f8 !important;
+  background-color: #f4f8ff !important;
   color: var(--gs-text-muted, #52525b) !important;
-  border-top: 1px solid var(--gs-border, #f1e4e6);
+  border-top: 1px solid var(--gs-border, #dbe5f4);
 }
 
 .public-footer .gs-footer-title {
@@ -185,7 +191,7 @@ a:hover {
 }
 
 .public-footer a:hover {
-  color: var(--gs-primary, #ff5a5f);
+  color: var(--gs-primary, #1d4ed8);
 }
 
 /* ===== Interactive Controls (Pill Buttons & Soft Inputs) ===== */
@@ -205,34 +211,34 @@ a:hover {
 
 .gs-btn-primary,
 .btn-primary {
-  background-color: var(--gs-primary, #ff5a5f);
-  border-color: var(--gs-primary, #ff5a5f);
+  background-color: var(--gs-primary, #1d4ed8);
+  border-color: var(--gs-primary, #1d4ed8);
   color: #ffffff;
-  box-shadow: 0 8px 22px rgba(255, 90, 95, 0.22);
+  box-shadow: 0 8px 22px rgba(var(--gs-primary-rgb), 0.22);
 }
 
 .gs-btn-primary:hover:not(:disabled),
 .gs-btn-primary:focus-visible,
 .btn-primary:hover:not(:disabled),
 .btn-primary:focus-visible {
-  background-color: var(--gs-primary-hover, #e8484e);
-  border-color: var(--gs-primary-hover, #e8484e);
+  background-color: var(--gs-primary-hover, #1e40af);
+  border-color: var(--gs-primary-hover, #1e40af);
   color: #ffffff;
   transform: translate3d(0, -1px, 0);
-  box-shadow: 0 12px 28px rgba(255, 90, 95, 0.28);
+  box-shadow: 0 12px 28px rgba(var(--gs-primary-rgb), 0.28);
 }
 
 .btn-outline-primary {
   background-color: #ffffff;
-  border-color: rgba(255, 90, 95, 0.35);
-  color: var(--gs-primary, #ff5a5f);
+  border-color: rgba(var(--gs-primary-rgb), 0.35);
+  color: var(--gs-primary, #1d4ed8);
 }
 
 .btn-outline-primary:hover:not(:disabled),
 .btn-outline-primary:focus-visible {
-  background-color: var(--gs-primary-soft, #fff1f2);
-  border-color: var(--gs-primary, #ff5a5f);
-  color: var(--gs-primary-hover, #e8484e);
+  background-color: var(--gs-primary-soft, #eff6ff);
+  border-color: var(--gs-primary, #1d4ed8);
+  color: var(--gs-primary-hover, #1e40af);
 }
 
 .btn-outline-secondary,
@@ -255,7 +261,7 @@ button:focus-visible,
 .gs-card:focus-visible,
 .gs-sidebar-link:focus-visible,
 .nav-link:focus-visible {
-  outline: 2px solid var(--gs-primary, #ff5a5f);
+  outline: 2px solid var(--gs-primary, #1d4ed8);
   outline-offset: 2px;
   box-shadow: var(--gs-focus-ring);
 }
@@ -278,8 +284,8 @@ button:focus-visible,
 
 .form-control:focus,
 .form-select:focus {
-  border-color: var(--gs-primary, #ff5a5f);
-  box-shadow: 0 0 0 3px rgba(255, 90, 95, 0.14);
+  border-color: var(--gs-primary, #1d4ed8);
+  box-shadow: 0 0 0 3px rgba(var(--gs-primary-rgb), 0.14);
 }
 
 .alert {
@@ -330,11 +336,11 @@ button:focus-visible,
   flex-wrap: wrap;
 }
 
-/* ===== Superprof-Inspired Soft Blush Hero ===== */
+/* ===== Nền giới thiệu ===== */
 .gs-hero {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(180deg, #ffffff 0%, #fff3f4 48%, #ffe4e6 100%);
+  background: linear-gradient(180deg, #ffffff 0%, #eff6ff 48%, #dbeafe 100%);
   border-radius: 0 0 32px 32px;
   border-bottom: none;
 }
@@ -350,8 +356,8 @@ button:focus-visible,
   z-index: 0;
   pointer-events: none;
   background-image:
-    radial-gradient(600px 380px at 85% 15%, rgba(255, 90, 95, 0.12) 0%, transparent 70%),
-    radial-gradient(500px 340px at 18% 85%, rgba(255, 165, 170, 0.16) 0%, transparent 70%);
+    radial-gradient(600px 380px at 85% 15%, rgba(var(--gs-primary-rgb), 0.12) 0%, transparent 70%),
+    radial-gradient(500px 340px at 18% 85%, rgba(147, 197, 253, 0.16) 0%, transparent 70%);
   transform: translate3d(0, var(--gs-hero-parallax, 0px), 0);
   backface-visibility: hidden;
   will-change: transform;
@@ -371,7 +377,7 @@ button:focus-visible,
 
 .gs-hero .gs-card {
   background-color: rgba(255, 255, 255, 0.96);
-  border: 1px solid rgba(255, 90, 95, 0.12);
+  border: 1px solid rgba(var(--gs-primary-rgb), 0.12);
   border-radius: var(--gs-radius-lg, 24px);
   box-shadow: var(--gs-shadow-md);
 }
@@ -427,16 +433,16 @@ a.gs-card {
 }
 
 a.gs-card:hover {
-  background-color: var(--gs-primary-soft, #fff1f2);
-  border-color: rgba(255, 90, 95, 0.35);
-  color: var(--gs-primary, #ff5a5f) !important;
+  background-color: var(--gs-primary-soft, #eff6ff);
+  border-color: rgba(var(--gs-primary-rgb), 0.35);
+  color: var(--gs-primary, #1d4ed8) !important;
   transform: translate3d(0, -2px, 0);
-  box-shadow: 0 8px 20px rgba(255, 90, 95, 0.12);
+  box-shadow: 0 8px 20px rgba(var(--gs-primary-rgb), 0.12);
 }
 
 .gs-card-interactive:hover,
 .gs-tutor-card:hover {
-  border-color: rgba(255, 90, 95, 0.28);
+  border-color: rgba(var(--gs-primary-rgb), 0.28);
   transform: translate3d(0, -4px, 0);
   box-shadow: var(--gs-shadow-md);
 }
@@ -467,8 +473,8 @@ a.gs-card:hover {
 }
 
 .gs-badge-primary {
-  background-color: var(--gs-primary-soft, #fff1f2);
-  color: var(--gs-primary, #ff5a5f);
+  background-color: var(--gs-primary-soft, #eff6ff);
+  color: var(--gs-primary, #1d4ed8);
 }
 
 .gs-badge-muted {
@@ -522,7 +528,7 @@ a.gs-card:hover {
 
 .notification-item-unread,
 .notification-row-unread {
-  background-color: rgba(255, 90, 95, 0.06);
+  background-color: rgba(var(--gs-primary-rgb), 0.06);
 }
 
 .notification-bell-time {
@@ -593,7 +599,7 @@ a.gs-card:hover {
 }
 
 .chatbot-bubble-user {
-  background-color: var(--gs-primary, #ff5a5f);
+  background-color: var(--gs-primary, #1d4ed8);
   color: #ffffff;
   padding: 8px 14px;
   border-radius: 16px 16px 4px 16px;
@@ -720,6 +726,16 @@ small,
   height: 1.125em;
 }
 
+.form-check-input:checked {
+  background-color: var(--gs-primary);
+  border-color: var(--gs-primary);
+}
+
+.pagination {
+  --bs-pagination-active-bg: var(--gs-primary);
+  --bs-pagination-active-border-color: var(--gs-primary);
+}
+
 @media (max-width: 767.98px) {
   .btn,
   .form-control,
@@ -737,7 +753,7 @@ small,
   position: relative;
   overflow: hidden;
   padding: clamp(2.5rem, 7vw, 5rem) 0 clamp(2rem, 4vw, 3.5rem);
-  background: linear-gradient(155deg, #fffdfc 12%, #fff1ef 58%, #ffe3de);
+  background: linear-gradient(155deg, #fbfdff 12%, #fff1ef 58%, #dbeafe);
   border-bottom: 1px solid var(--gs-border);
   text-align: center;
 }
@@ -773,7 +789,7 @@ small,
 
 .gs-home-search-form i,
 .gs-home-subject i {
-  color: #a83138;
+  color: #1e40af;
 }
 
 .gs-home-search-form input {
@@ -854,7 +870,7 @@ small,
   border-top: 1px solid var(--gs-border);
 }
 
-.gs-home-tutor-meta strong { color: #a83138; white-space: nowrap; }
+.gs-home-tutor-meta strong { color: #1e40af; white-space: nowrap; }
 
 .gs-home-consult-section { padding-bottom: 5.5rem; }
 

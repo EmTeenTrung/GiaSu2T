@@ -1,3 +1,5 @@
+import { sqlPage } from './sqlPage.js';
+
 export async function invoice(conn, id, actor, lock = false) {
   const [[row]] = await conn.execute(
     `
@@ -55,10 +57,9 @@ export async function listInvoices(conn, actor, filters, page) {
         ${paidAmount} paid_amount,
         IF(i.status = 'void', 0.00, i.amount - ${paidAmount}) remaining_amount ${from}
       ORDER BY i.id DESC
-      LIMIT ?
-      OFFSET ?
+      ${sqlPage(page)}
     `,
-    [...args, page.page_size, page.offset],
+    [...args],
   );
 
   return { rows, total };

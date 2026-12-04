@@ -1,3 +1,5 @@
+import { sqlPage } from './sqlPage.js';
+
 import { classAccessParams } from "./classesModel.js";
 
 export async function getRules(conn, classId, rules) {
@@ -134,10 +136,9 @@ export async function findSessions(conn, actor, page, filters) {
         s.* ${where}
       ORDER BY s.start_at,
         s.id
-      LIMIT ?
-      OFFSET ?
+      ${sqlPage(page)}
     `,
-    [...args, page.page_size, page.offset],
+    [...args],
   );
 
   return { rows, total };

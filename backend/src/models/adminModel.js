@@ -1,3 +1,5 @@
+import { sqlPage } from './sqlPage.js';
+
 export async function createLead(conn, values) {
   const [result] = await conn.execute(
     `
@@ -110,10 +112,9 @@ export async function listAdmin(conn, key, page, filters = {}) {
       WHERE
         ${filter}
       ORDER BY ${order}
-      LIMIT ?
-      OFFSET ?
+      ${sqlPage(page)}
     `,
-    [...values, page.page_size, page.offset],
+    [...values],
   );
 
   return { rows, total };

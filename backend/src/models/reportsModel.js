@@ -1,3 +1,5 @@
+import { sqlPage } from './sqlPage.js';
+
 export async function report(conn, id, actor, lock = false) {
   const [[row]] = await conn.execute(
     `
@@ -90,10 +92,9 @@ export async function reports(conn, actor, page, studentId, classId) {
         u.full_name tutor_name ${from}
       ORDER BY s.start_at DESC,
         r.id DESC
-      LIMIT ?
-      OFFSET ?
+      ${sqlPage(page)}
     `,
-    [...args, page.page_size, page.offset],
+    [...args],
   );
 
   return { rows, total };

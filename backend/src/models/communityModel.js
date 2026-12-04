@@ -1,3 +1,5 @@
+import { sqlPage } from './sqlPage.js';
+
 export async function lockReviewTutor(conn, tutorId) {
   const [[row]] = await conn.execute(
     `
@@ -108,10 +110,9 @@ export async function reviews(conn, tutorId, page) {
         r.comment,
         r.period_month ${where}
       ORDER BY r.id DESC
-      LIMIT ?
-      OFFSET ?
+      ${sqlPage(page)}
     `,
-    [tutorId, page.page_size, page.offset],
+    [tutorId],
   );
 
   return { rows, total };
@@ -137,9 +138,9 @@ export async function scopedReviews(conn, parentId, page) {
       JOIN users AS parent_user ON parent_user.id = r.parent_user_id
       WHERE (? IS NULL OR r.parent_user_id = ?)
       ORDER BY r.id DESC
-      LIMIT ? OFFSET ?
+      ${sqlPage(page)}
     `,
-    [parentId, parentId, page.page_size, page.offset],
+    [parentId, parentId],
   );
   return { rows, total };
 }
@@ -164,10 +165,9 @@ export async function notifications(conn, userId, page) {
       WHERE
         user_id = ?
       ORDER BY id DESC
-      LIMIT ?
-      OFFSET ?
+      ${sqlPage(page)}
     `,
-    [userId, page.page_size, page.offset],
+    [userId],
   );
 
   return { rows, total };

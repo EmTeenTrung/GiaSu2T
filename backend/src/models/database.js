@@ -1,4 +1,4 @@
-import { createPool } from "../config/database.js";
+import { createPool, isTiDB } from "../config/database.js";
 
 // Giữ ngày và số lớn ở dạng chuỗi để JavaScript không tự đổi múi giờ hoặc làm tròn ID.
 export const pool = createPool({
@@ -21,7 +21,8 @@ export async function transaction(work, source = pool) {
     await db.query(`
       SET TRANSACTION ISOLATION LEVEL READ COMMITTED
     `);
-    await db.beginTransaction();
+    if (isTiDB()) await db.query('BEGIN PESSIMISTIC');
+    else await db.beginTransaction();
     const result = await work(db);
     await db.commit();
     return result;

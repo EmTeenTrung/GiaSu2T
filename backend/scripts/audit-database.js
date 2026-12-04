@@ -6,6 +6,7 @@ dotenv.config({ path: fileURLToPath(new URL("../.env.giasu2t", import.meta.url))
 dotenv.config({ quiet: true });
 const { pool } = await import("../src/models/database.js");
 const { checkSchemaConnection } = await import("../src/models/healthModel.js");
+const { isTiDB } = await import('../src/config/database.js');
 const quote = (name) => '`' + name.replaceAll('`', '``') + '`';
 
 // Chỉ SELECT metadata và đếm lỗi, không in hồ sơ, hash, token hoặc khóa cấu hình.
@@ -37,8 +38,18 @@ try {
     for (const actual of columns.filter(item => item.TABLE_NAME === table)) {
       if (!expectedColumns.includes(actual.COLUMN_NAME)) schemaIssues.push(`${table}.${actual.COLUMN_NAME}: cột ngoài SQL tham chiếu`);
     }
-    for (const match of definition.matchAll(/CONSTRAINT (\w+)/g)) {
-      if (!constraints.some(item => item.TABLE_NAME === table && item.CONSTRAINT_NAME === match[1])) schemaIssues.push(`${table}: thiếu ${match[1]}`);
+    let tidbChecks = [];
+    if (isTiDB() && /\bCHECK\s*\(/.test(definition)) {
+      // TiDB 8.5 không liệt kê CHECK trong TABLE_CONSTRAINTS.
+      const [[row]] = await pool.query('SHOW CREATE TABLE ' + quote(table));
+      tidbChecks = row['Create Table'].split('\n').filter(line => !/NOT ENFORCED/i.test(line))
+        .join('\n').match(/CONSTRAINT\s+`?\w+`?\s+CHECK\b/gi) ?? [];
+    }
+    for (const [, name, type] of definition.matchAll(/CONSTRAINT (\w+)\s+(CHECK|FOREIGN KEY)/g)) {
+      const exists = isTiDB() && type === 'CHECK'
+        ? tidbChecks.some(line => line.replaceAll('`', '').split(/\s+/)[1] === name)
+        : constraints.some(item => item.TABLE_NAME === table && item.CONSTRAINT_NAME === name);
+      if (!exists) schemaIssues.push(`${table}: thiếu ${name}`);
     }
     for (const match of definition.matchAll(/(?:UNIQUE )?KEY (\w+)/g)) {
       if (!indexes.some(item => item.TABLE_NAME === table && item.INDEX_NAME === match[1])) schemaIssues.push(`${table}: thiếu index ${match[1]}`);

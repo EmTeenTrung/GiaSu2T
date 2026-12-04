@@ -12,7 +12,7 @@ body:has(.gs-app-shell),
 .gs-sidebar {
   width: var(--gs-sidebar-width, 260px);
   background-color: #ffffff;
-  border-right: 1px solid var(--gs-border, #f1e4e6);
+  border-right: 1px solid var(--gs-border, #dbe5f4);
   display: flex;
   flex-direction: column;
   position: fixed;
@@ -27,7 +27,7 @@ body:has(.gs-app-shell),
   height: var(--gs-topbar-height, 72px);
   flex-shrink: 0;
   padding: 0 1.25rem;
-  border-bottom: 1px solid var(--gs-border, #f1e4e6);
+  border-bottom: 1px solid var(--gs-border, #dbe5f4);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -66,15 +66,15 @@ body:has(.gs-app-shell),
 }
 
 .gs-sidebar-link:hover {
-  background-color: var(--gs-primary-soft, #fff1f2);
-  color: var(--gs-primary, #ff5a5f);
+  background-color: var(--gs-primary-soft, #eff6ff);
+  color: var(--gs-primary, #1d4ed8);
   transform: translateX(2px);
 }
 
 .gs-sidebar-link.active {
-  background-color: var(--gs-primary, #ff5a5f);
+  background-color: var(--gs-primary, #1d4ed8);
   color: #ffffff;
-  box-shadow: 0 6px 16px rgba(255, 90, 95, 0.22);
+  box-shadow: 0 6px 16px rgba(var(--gs-primary-rgb), 0.22);
 }
 
 .gs-sidebar-link.is-upcoming {
@@ -84,7 +84,7 @@ body:has(.gs-app-shell),
 .gs-sidebar-footer {
   padding: 0.75rem;
   flex-shrink: 0;
-  border-top: 1px solid var(--gs-border, #f1e4e6);
+  border-top: 1px solid var(--gs-border, #dbe5f4);
 }
 
 .gs-main-wrap {
@@ -98,7 +98,7 @@ body:has(.gs-app-shell),
 .gs-topbar {
   min-height: var(--gs-topbar-height, 72px);
   background-color: #ffffff;
-  border-bottom: 1px solid var(--gs-border, #f1e4e6);
+  border-bottom: 1px solid var(--gs-border, #dbe5f4);
   padding: 0.5rem 1.5rem;
   gap: 0.5rem;
   display: flex;
